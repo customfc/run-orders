@@ -100,7 +100,6 @@ const SKU_MAPPINGS = SKU_MAP.mappings || {};
 const LOCATION_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'prosol-location-map.json'), 'utf8'));
 
 const NON_PROSOL_MARKERS = new Set(['NON_PROSOL', 'SKIP']);
-const PERFECT_LEVEL_RE = /perfect\s+level/i;
 // DEPRECATED 2026-06-30: MAIN_HUBS / DEPRIORITIZED_LOCS / REGION_TIER_OVERRIDES /
 // effectiveRegionForOrder no longer drive routing. determineWarehouse now ranks
 // branches by distance to the delivery postal (postalLatLng) and picks the
@@ -585,10 +584,6 @@ function resolveOrderItems(order) {
 
     if (typeof mapped === 'string') {
       if (mapped === 'SKIP') continue;
-      if (PERFECT_LEVEL_RE.test(displayName)) {
-        failures.push(`Perfect Level requires explicit non-Prosol routing before automation (${displayName})`);
-        continue;
-      }
       resolved.push({ ...base, kind: 'prosol', apiSku: mapped, label: item.name || sku });
       continue;
     }
@@ -674,11 +669,6 @@ function resolveOrderItems(order) {
       } else {
         failures.push(`Non-Prosol item has no deterministic warehouse route: ${mapped.product || item.name || sku}`);
       }
-      continue;
-    }
-
-    if (PERFECT_LEVEL_RE.test(mapped.product || displayName)) {
-      failures.push(`Perfect Level requires explicit non-Prosol routing before automation (${mapped.product || displayName})`);
       continue;
     }
 
