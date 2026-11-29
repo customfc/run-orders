@@ -820,6 +820,24 @@ app.post('/pickup/:action', express.urlencoded({ extended: false }), async (req,
   runPickupRunner('one-tap').catch(() => {});
   res.send(skuApprovePage('Done', (e) => `<h2>Done: ${e(req.body.o)}.</h2><p>${e(PICKUP_ACTIONS[action])}. The runner acts on it now${pr.mode() === 'shadow' ? ' (test mode: it lists it in the digest instead)' : ''}.</p>`));
 });
+app.get('/counter-returns/:action', (req, res) => {
+  const crm = require('./lib/counter-returns');
+  const action = req.params.action, id = String(req.query.r || ''), t = String(req.query.t || '');
+  if (!crm.verifyTap(action, id, t)) return res.status(403).send(skuApprovePage('Link not valid', () => '<h2>This link is not valid.</h2>'));
+  const rec = crm.loadState().returns[id];
+  res.send(skuApprovePage(crm.ACTIONS[action], (e) => `<h2>${e(rec ? `${rec.returnName} (${rec.branchLabel})` : id)}: ${e(crm.ACTIONS[action])}?</h2><p>${e(rec ? `Refund ${rec.money ? '$' + rec.money.refund.toFixed(2) : ''} to ${rec.firstName} ${rec.lastName}${rec.refund ? ' (already refunded)' : ''}` : 'not in the counter returns state')}</p>
+<form method="post" action="/counter-returns/${e(action)}"><input type="hidden" name="r" value="${e(id)}"><input type="hidden" name="t" value="${e(t)}"><button type="submit">${e(crm.ACTIONS[action])}</button></form>`));
+});
+app.post('/counter-returns/:action', express.urlencoded({ extended: false }), async (req, res) => {
+  const crm = require('./lib/counter-returns');
+  const action = req.params.action;
+  if (!crm.ACTIONS[action]) return res.status(404).end();
+  const rec = crm.applySignal({ action, id: String(req.body?.r || ''), token: String(req.body?.t || '') });
+  if (!rec) return res.status(403).send(skuApprovePage('Link not valid', () => '<h2>This link is not valid.</h2>'));
+  audit.log({ action: `counter-return-${action}`, return: rec.returnName, order: rec.order });
+  runCounterReturns('one-tap').catch(() => {});
+  res.send(skuApprovePage('Done', (e) => `<h2>Done: ${e(rec.returnName)}.</h2><p>${e(crm.ACTIONS[action])}. It acts on it now${crm.live() ? '' : ' (test mode: it records it and sends nothing)'}.</p>`));
+});
 app.post('/api/pickup/choice', async (req, res) => {
   if (!['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) return res.status(403).json({ error: 'loopback only' });
   const pr = require('./lib/pickup-runner');
@@ -2779,6 +2797,38 @@ async function runPickupRunner(source) {
   } finally { pickupRunnerBusy = false; }
 }
 schedule('*/15 * * * *', () => runPickupRunner('15-min'), TZ);
+
+// Counter returns (lib/counter-returns.js, Mac 2026-11-29 after #1445 sat unrefunded 17 days): every approved Shopify
+// return on a Prosol counter-pickup order. Asks the branch on the pickup thread whether it came back, refunds on their
+// yes (returnRefund, tax-in price less the restocking fee), closes the return, emails the customer + asks Kaitlyn for
+// the PO credit. Unclear replies, holds and silence go to Mac with taps (/counter-returns/:action). Every 30 min;
+// SHADOW (records only, sends nothing) unless COUNTER_RETURNS_LIVE=1. Never while the pipeline runs.
+let counterReturnsBusy = false;
+// Errors email Mac once a day per distinct failure (alerts go by email, not Telegram).
+let lastCounterReturnsAlert = { sig: '', at: 0 };
+async function alertCounterReturns(source, errors) {
+  const sig = [...new Set(errors.map((e) => `${e.order || ''} ${e.key}: ${String(e.error).slice(0, 120)}`))].sort().join('\n');
+  if (sig === lastCounterReturnsAlert.sig && Date.now() - lastCounterReturnsAlert.at < 86400e3) return;
+  lastCounterReturnsAlert = { sig, at: Date.now() };
+  await require('./lib/emailer').sendEmail({ to: process.env.MAC_CC_EMAIL || 'mac@customfc.ca', subject: `Counter returns: ${errors.length} error${errors.length === 1 ? '' : 's'} (${source})`,
+    text: `${sig}\n\nThe return stays where it was and is retried every 30 min.` });
+}
+async function runCounterReturns(source) {
+  if (pipelineActive || counterReturnsBusy) return;
+  counterReturnsBusy = true;
+  try {
+    const r = await require('./lib/counter-returns').run({ io: require('./lib/counter-returns').createIo() });
+    if (r.performed.length || r.errors.length) audit.log({ action: 'counter-returns-tick', source, performed: r.performed, errors: r.errors });
+    if (r.errors.length) {
+      console.error('[counter-returns]', JSON.stringify(r.errors).slice(0, 500));
+      await alertCounterReturns(source, r.errors).catch(() => {});
+    }
+  } catch (err) {
+    console.error(`[counter-returns ${source}] failed:`, err.message);
+    await alertCounterReturns(source, [{ key: 'run', error: err.message }]).catch(() => {});
+  } finally { counterReturnsBusy = false; }
+}
+schedule('7,37 * * * *', () => runCounterReturns('30-min'), TZ);
 
 // Amazon returns autopilot (lib/amazon-returns-autopilot.js, docs/RETURNS.md): every open MFN return gets a refund
 // without return (cheap / consumable), a prepaid Purolator label to the branch that shipped it (refund on first scan),
