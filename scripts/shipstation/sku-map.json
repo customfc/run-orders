@@ -11918,7 +11918,10 @@
       "brand": "bona",
       "verified": true,
       "source": "prosol-live-2026-11-04",
-      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Hardwood Floor Finish 1 Gal Extra Matte\" routed CFC_SECHELT. Prosol product 105181 in stock at 8 warehouses on 2026-11-04."
+      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Hardwood Floor Finish 1 Gal Extra Matte\" routed CFC_SECHELT. Prosol product 105181 in stock at 8 warehouses on 2026-11-04.",
+      "treeco_sku": "WT133918001",
+      "unit_cost": 124.99,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 (Mac 2026-12-02)"
     },
     "13572": {
       "cost_cad": 2.21,
@@ -15060,7 +15063,10 @@
       "brand": "bona",
       "verified": true,
       "source": "prosol-live-2026-11-04",
-      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Wood Floor Finish Gloss 1 Gallon\" routed CFC_SECHELT. Prosol product 105227 in stock at 11 warehouses on 2026-11-04."
+      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Wood Floor Finish Gloss 1 Gallon\" routed CFC_SECHELT. Prosol product 105227 in stock at 11 warehouses on 2026-11-04.",
+      "treeco_sku": "WT130018002",
+      "unit_cost": 124.99,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 (Mac 2026-12-02)"
     },
     "B0DJG4R1NW": {
       "cost_cad": 462.45,
@@ -16472,7 +16478,10 @@
       "brand": "bona",
       "verified": true,
       "source": "prosol-live-2026-11-04",
-      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Semi-Gloss 1 gal\" routed CFC_SECHELT. Prosol product 105213 in stock at 11 warehouses on 2026-11-04."
+      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Semi-Gloss 1 gal\" routed CFC_SECHELT. Prosol product 105213 in stock at 11 warehouses on 2026-11-04.",
+      "treeco_sku": "WT130318002",
+      "unit_cost": 124.99,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 (Mac 2026-12-02)"
     },
     "B00793YIEK": {
       "cost_cad": 163.77,
@@ -16485,7 +16494,10 @@
       "brand": "bona",
       "verified": true,
       "source": "prosol-live-2026-11-04",
-      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Satin 1 gal\" routed CFC_SECHELT. Prosol product 105243 in stock at 11 warehouses on 2026-11-04."
+      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Satin 1 gal\" routed CFC_SECHELT. Prosol product 105243 in stock at 11 warehouses on 2026-11-04.",
+      "treeco_sku": "WT130618002",
+      "unit_cost": 124.99,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 (Mac 2026-12-02)"
     },
     "B00B3A86S4": {
       "cost_cad": 296.77,
@@ -16944,7 +16956,9 @@
       "brand": "mapei",
       "category": "Grout / Sealant",
       "verified": true,
-      "source": "mapei-prosol-sku-map.json (ported 2026-05-19)"
+      "source": "mapei-prosol-sku-map.json (ported 2026-05-19)",
+      "automayt_item_id": "cmvym7rck072fmu02jsz0pqfl",
+      "automayt_item_for": "5LA522333"
     },
     "5LA522633": {
       "cost_cad": 20.12,
@@ -22693,7 +22707,10 @@
       "brand": "bona",
       "verified": true,
       "source": "prosol-live-2026-11-04",
-      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Wood Floor Finish EXTRA MATTE 1 GALLON\" routed CFC_SECHELT. Prosol product 105181 in stock at 8 warehouses on 2026-11-04."
+      "note": "Moved from Sechelt to Prosol 2026-11-04 (Mac: \"if they have prosol stock, ship them from prosol\"). Was \"Bona Mega Wood Floor Finish EXTRA MATTE 1 GALLON\" routed CFC_SECHELT. Prosol product 105181 in stock at 8 warehouses on 2026-11-04.",
+      "treeco_sku": "WT133918001",
+      "unit_cost": 124.99,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 (Mac 2026-12-02)"
     },
     "B09254K17R": {
       "api_sku": "NON_PROSOL",
@@ -47515,6 +47532,19 @@
       "brand": "torlys",
       "vendor_item_id": "WAU6001-75",
       "note": "Added 2026-10-20 for order #1424. Special order direct from Torlys (SF acct 0014x00001P1SW4AAN, SF item 04084, cost 33.83). Same hand-placed route as 04083."
+    },
+    "B07N5832BF": {
+      "treeco_sku": "WT300618002",
+      "unit_cost": 128.48,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 list",
+      "product": "Bona Mega ONE Wood Floor Finish Satin 1gal",
+      "brand": "bona",
+      "fba_sku": "BONA-MEGAONE-SATIN-1G-FBA",
+      "fnsku": "X005G0MC3D",
+      "upc": "737025014520",
+      "verified": true,
+      "source": "treeco-2026-12-03",
+      "note": "FBA only (no FBM route). First buy on the BF Treeco PO 2026-12-03."
     }
   },
   "cable_lookup": {
