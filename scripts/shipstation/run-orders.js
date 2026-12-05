@@ -901,7 +901,7 @@ async function getRates(order, fromPostalCode, warehouseId) {
   try { boxes = planPackages(order.items, order.weight); } catch { boxes = null; }
   const weights = (boxes && boxes.length > 1)
     ? boxes.map((p) => Math.max(0.1, Number(toLb(p.totalWeight).toFixed(2))))
-    : [Math.max(0.1, Number(toLb(order.weight).toFixed(2)))];
+    : [Math.max(0.1, Number(toLb(require('../../lib/package-split').declaredWeight(order.weight)).toFixed(2)))];
   const counts = new Map();
   for (const w of weights) counts.set(w, (counts.get(w) || 0) + 1);
 
