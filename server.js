@@ -2789,6 +2789,8 @@ function pickupIo() {
     sendEmail: (m) => require('./lib/emailer').sendEmail(m),
     fulfill: (ids) => pio.fulfill(raw, ids),
     markReady: (ids) => pio.markReady(raw, ids),
+    reportReady: (ids, note) => pio.reportReady(raw, ids, note),
+    moveToCounter: (ids, loc) => pio.moveToCounter(raw, ids, loc),
     refundTrims: (order, lines) => pio.refundTrims(raw, order, lines),
     branchStock: async (lines, code, branches) => {
       const { ProsolClientV2 } = require('./scripts/shipstation/prosol-client-v2');
