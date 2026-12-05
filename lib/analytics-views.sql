@@ -753,3 +753,32 @@ SELECT
 FROM matched m
 LEFT JOIN sku_map_canonical sm ON sm.amazon_msku = m.sku
 LEFT JOIN item_costs ic ON ic.sku = m.sku;
+
+-- ── Amazon Ads: per-ASIN break-even (spec §5) ──────────────────────────────
+-- Pre-ad profit / revenue over the last 3 full months + the current month,
+-- costed rows only (net_profit excludes Cost of Advertising: fee_total is
+-- ItemFees:% only). `costed` / `rows_total` = costed sku-months / all, so a
+-- partly costed ASIN is visible. The optimizer treats be > 0.35, revenue < 300
+-- or costed = 0 as cost_missing (scripts/amazon-ads/economics.js).
+DROP VIEW IF EXISTS v_ads_asin_breakeven;
+CREATE VIEW v_ads_asin_breakeven AS
+SELECT
+  asin,
+  SUM(CASE WHEN cost_confidence != 'missing' THEN revenue ELSE 0 END)     AS revenue,
+  SUM(CASE WHEN cost_confidence != 'missing' THEN net_profit ELSE 0 END)  AS net_profit,
+  SUM(CASE WHEN cost_confidence != 'missing' THEN qty_sold ELSE 0 END)    AS qty,
+  CASE WHEN SUM(CASE WHEN cost_confidence != 'missing' THEN revenue ELSE 0 END) > 0
+       THEN SUM(CASE WHEN cost_confidence != 'missing' THEN net_profit ELSE 0 END)
+            / SUM(CASE WHEN cost_confidence != 'missing' THEN revenue ELSE 0 END)
+       END                                                                 AS be,
+  CASE WHEN SUM(CASE WHEN cost_confidence != 'missing' THEN qty_sold ELSE 0 END) > 0
+       THEN SUM(CASE WHEN cost_confidence != 'missing' THEN revenue ELSE 0 END)
+            / SUM(CASE WHEN cost_confidence != 'missing' THEN qty_sold ELSE 0 END)
+       END                                                                 AS aov,
+  SUM(CASE WHEN cost_confidence != 'missing' THEN 1 ELSE 0 END)           AS costed,
+  COUNT(*)                                                                 AS rows_total,
+  SUM(revenue)                                                             AS revenue_all
+FROM v_sku_monthly_pnl
+WHERE asin IS NOT NULL
+  AND month >= strftime('%Y-%m', date('now', 'start of month', '-3 months'))
+GROUP BY asin;

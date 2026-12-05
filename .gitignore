@@ -75,3 +75,6 @@ data/prosol-catalog/
 
 # premap-catalog dry-run reports (scripts/ops/premap-catalog.js)
 data/premap-catalog/
+
+# Amazon Ads optimizer outputs (plans, done files, email JSON, backfill state)
+data/amazon-ads/

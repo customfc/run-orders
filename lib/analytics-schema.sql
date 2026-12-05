@@ -398,3 +398,130 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_amazon_returns
 CREATE INDEX IF NOT EXISTS idx_returns_order ON amazon_returns(amazon_order_id);
 CREATE INDEX IF NOT EXISTS idx_returns_sku ON amazon_returns(seller_sku);
 CREATE INDEX IF NOT EXISTS idx_returns_date ON amazon_returns(return_date);
+
+-- ── Amazon Ads (Sponsored Products) — docs/AMAZON-ADS-OPTIMIZER-SPEC-2026-12-04.md §5 ──
+-- Pulled nightly by scripts/etl/sync-amazon-ads.js (last 14 days re-pulled,
+-- attribution restates). CAD, pre-tax. Every key column is NOT NULL DEFAULT ''
+-- because SQLite treats NULLs in a primary key as distinct and a re-pull would
+-- duplicate rows. Placement: SITE_AMAZON_BUSINESS overlaps the other three, so
+-- never sum all four.
+CREATE TABLE IF NOT EXISTS ads_sp_campaign_daily (
+  date TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT NOT NULL DEFAULT '',
+  campaign_name TEXT,
+  budget REAL,
+  impressions REAL DEFAULT 0,
+  clicks REAL DEFAULT 0,
+  cost REAL DEFAULT 0,
+  purchases REAL DEFAULT 0,
+  sales REAL DEFAULT 0,
+  units REAL DEFAULT 0,
+  pulled_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (date, campaign_id)
+);
+CREATE TABLE IF NOT EXISTS ads_sp_placement_daily (
+  date TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT NOT NULL DEFAULT '',
+  placement TEXT NOT NULL DEFAULT '',     -- TOP_OF_SEARCH | REST_OF_SEARCH | PRODUCT_PAGE | SITE_AMAZON_BUSINESS
+  impressions REAL DEFAULT 0,
+  clicks REAL DEFAULT 0,
+  cost REAL DEFAULT 0,
+  purchases REAL DEFAULT 0,
+  sales REAL DEFAULT 0,
+  pulled_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (date, campaign_id, placement)
+);
+CREATE TABLE IF NOT EXISTS ads_sp_target_daily (
+  date TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT NOT NULL DEFAULT '',
+  ad_group_id TEXT NOT NULL DEFAULT '',
+  target_id TEXT NOT NULL DEFAULT '',
+  target_value TEXT,
+  match_type TEXT,
+  impressions REAL DEFAULT 0,
+  clicks REAL DEFAULT 0,
+  cost REAL DEFAULT 0,
+  purchases REAL DEFAULT 0,
+  sales REAL DEFAULT 0,
+  units REAL DEFAULT 0,
+  pulled_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (date, target_id)
+);
+CREATE INDEX IF NOT EXISTS idx_ads_target_daily_ag ON ads_sp_target_daily(ad_group_id, date);
+CREATE TABLE IF NOT EXISTS ads_sp_search_term_daily (
+  date TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT NOT NULL DEFAULT '',
+  ad_group_id TEXT NOT NULL DEFAULT '',
+  target_id TEXT NOT NULL DEFAULT '',
+  search_term TEXT NOT NULL DEFAULT '',
+  impressions REAL DEFAULT 0,
+  clicks REAL DEFAULT 0,
+  cost REAL DEFAULT 0,
+  purchases REAL DEFAULT 0,
+  sales REAL DEFAULT 0,
+  pulled_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (date, ad_group_id, target_id, search_term)
+);
+CREATE INDEX IF NOT EXISTS idx_ads_st_daily_ag ON ads_sp_search_term_daily(ad_group_id, search_term);
+CREATE TABLE IF NOT EXISTS ads_sp_product_daily (
+  date TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT NOT NULL DEFAULT '',
+  ad_group_id TEXT NOT NULL DEFAULT '',
+  ad_id TEXT NOT NULL DEFAULT '',
+  asin TEXT,
+  sku TEXT,
+  impressions REAL DEFAULT 0,
+  clicks REAL DEFAULT 0,
+  cost REAL DEFAULT 0,
+  purchases REAL DEFAULT 0,
+  sales REAL DEFAULT 0,                   -- promoted + halo
+  sales_promoted REAL DEFAULT 0,
+  sales_halo REAL DEFAULT 0,
+  pulled_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (date, ad_id)
+);
+CREATE INDEX IF NOT EXISTS idx_ads_product_daily_ag ON ads_sp_product_daily(ad_group_id, date);
+-- Current state of every campaign / adGroup / ad / target (negatives included),
+-- refreshed by each sync. entity_type: campaign | adGroup | ad | target.
+CREATE TABLE IF NOT EXISTS ads_entities (
+  entity_type TEXT NOT NULL DEFAULT '',
+  entity_id TEXT NOT NULL DEFAULT '',
+  campaign_id TEXT,
+  ad_group_id TEXT,
+  name TEXT,
+  state TEXT,                             -- ENABLED | PAUSED | ARCHIVED
+  bid REAL,                               -- target bid, or the ad group default bid
+  keyword TEXT,                           -- keyword text, or the product/category expression
+  match_type TEXT,                        -- BROAD | PHRASE | EXACT | target type for non-keywords
+  negative INTEGER DEFAULT 0,
+  target_level TEXT,                      -- AD_GROUP | CAMPAIGN
+  asin TEXT,
+  sku TEXT,
+  budget REAL,
+  placement_json TEXT,                    -- campaign: {"TOP_OF_SEARCH":0,...}
+  snapshot_at TEXT NOT NULL DEFAULT '',
+  PRIMARY KEY (entity_type, entity_id)
+);
+CREATE INDEX IF NOT EXISTS idx_ads_entities_ag ON ads_entities(ad_group_id);
+-- Every optimizer write (pending before the call, then done/failed) and every
+-- console edit the nightly sync detects (source='console').
+CREATE TABLE IF NOT EXISTS ads_change_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL,
+  run_id TEXT,
+  source TEXT NOT NULL DEFAULT 'optimizer',  -- optimizer | console
+  rule TEXT,
+  entity_type TEXT,
+  entity_id TEXT,
+  field TEXT,                             -- bid | state | placement | create
+  before TEXT,
+  after TEXT,
+  read_back TEXT,
+  status TEXT,                            -- pending | done | failed | skipped
+  reason TEXT,
+  evidence_json TEXT,
+  plan_key TEXT,                          -- G9: rule:entity_id:field (creates: adGroup:text:matchType)
+  kind TEXT                               -- pause | cut | raise | enable | create | negative | rebase | placement
+);
+CREATE INDEX IF NOT EXISTS idx_ads_change_entity ON ads_change_log(entity_id, ts);
+CREATE INDEX IF NOT EXISTS idx_ads_change_plan ON ads_change_log(plan_key, run_id);

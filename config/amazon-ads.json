@@ -1,0 +1,17 @@
+{
+  "_doc": "Amazon Ads optimizer config. Spec: docs/AMAZON-ADS-OPTIMIZER-SPEC-2026-12-04.md sections 4, 9, 10. live stays false until Mac's yes on the standing scope.",
+  "live": false,
+  "monthlyCeiling": 1000,
+  "taxCostFactor": 1.07,
+  "maxPositiveWrites": 40,
+  "pauseBreakerShare": 0.75,
+  "brandTokens": [
+    "schluter", "shluter", "schulter", "schlutter",
+    "ditra", "kerdi",
+    "aqua mix", "aquamix", "sealers choice", "enrich n seal",
+    "bona", "redgard", "red gard", "custom building products", "custom building",
+    "ardex", "feather finish", "mapei", "perfect level", "pl master"
+  ],
+  "brandTokensFromSkuMapDeny": ["generic", "unbranded", "cfc", "customfc", "custom flooring", "prosol", "yourfloors"],
+  "hold": {}
+}

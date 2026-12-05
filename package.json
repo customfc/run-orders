@@ -8,7 +8,7 @@
     "run-orders": "node scripts/shipstation/run-orders.js",
     "run-orders:dry": "node scripts/shipstation/run-orders.js --dry-run",
     "book-cp": "node scripts/shipstation/book-cp-pickup.js",
-    "test": "node --test scripts/shipstation/*.test.js lib/*.test.js"
+    "test": "node --test --test-force-exit scripts/shipstation/*.test.js lib/*.test.js scripts/amazon-ads/*.test.js scripts/etl/*.test.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
