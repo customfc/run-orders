@@ -1,0 +1,803 @@
+{
+ "generated": "2026-12-05T02:50:53.317Z",
+ "source": "yourfloors.ca/campaigns/2026-12-10x/shipping/build/gen-floor-parcel.js",
+ "profileName": "Flooring Parcel",
+ "parcelMaxLb": 150,
+ "cartons": [
+  {
+   "sku": "81101",
+   "variantId": "47462179799207",
+   "title": "AquaFix SPC Harmony Evolved — Tulip",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81102",
+   "variantId": "47462180323495",
+   "title": "AquaFix SPC Harmony Evolved — Daisy",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81103",
+   "variantId": "47462180749479",
+   "title": "AquaFix SPC Harmony Evolved — Lily",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81104",
+   "variantId": "47462181142695",
+   "title": "AquaFix SPC Harmony Evolved — Chamomile",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81105",
+   "variantId": "47462181535911",
+   "title": "AquaFix SPC Harmony Evolved — Iris",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81106",
+   "variantId": "47462181929127",
+   "title": "AquaFix SPC Harmony Evolved — Lavender",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81107",
+   "variantId": "47462182355111",
+   "title": "AquaFix SPC Harmony Evolved — Bluebell",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81108",
+   "variantId": "47462182813863",
+   "title": "AquaFix SPC Harmony Evolved — Carnation",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81109",
+   "variantId": "47462183207079",
+   "title": "AquaFix SPC Harmony Evolved — Marigold",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "81110",
+   "variantId": "47462183633063",
+   "title": "AquaFix SPC Harmony Evolved — Peony",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 55.56,
+   "price": 97.17
+  },
+  {
+   "sku": "72930",
+   "variantId": "47462201720999",
+   "title": "AquaFix SPC Smart Tile — Bianco Carrara",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72931",
+   "variantId": "47462202179751",
+   "title": "AquaFix SPC Smart Tile — Dove Nova",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72932",
+   "variantId": "47462202572967",
+   "title": "AquaFix SPC: Smart Tile Series - Micabella",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72933",
+   "variantId": "47462202966183",
+   "title": "AquaFix SPC Smart Tile — Classico Carrara",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72934",
+   "variantId": "47462203457703",
+   "title": "AquaFix SPC Smart Tile — Limestone",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72935",
+   "variantId": "47462203883687",
+   "title": "AquaFix SPC: Smart Tile Series - Loft",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72936",
+   "variantId": "47462204276903",
+   "title": "AquaFix SPC Smart Tile — Concrete",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72937",
+   "variantId": "47462204637351",
+   "title": "AquaFix SPC: Smart Tile Series - Onyx",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72938",
+   "variantId": "47462205096103",
+   "title": "AquaFix SPC: Smart Tile Series - Milano",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "72939",
+   "variantId": "47462205489319",
+   "title": "AquaFix SPC: Smart Tile Series - Nero",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 4
+   },
+   "listCost": 53,
+   "price": 92.8
+  },
+  {
+   "sku": "EC841",
+   "variantId": "47462205882535",
+   "title": "AquaFix Luxury Vinyl Series - Cambridge",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC842",
+   "variantId": "47462206374055",
+   "title": "AquaFix Luxury Vinyl Series - Windsor",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC845",
+   "variantId": "47462206800039",
+   "title": "AquaFix Luxury Vinyl Series - St. Paul's",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC848",
+   "variantId": "47462207750311",
+   "title": "AquaFix Luxury Vinyl Series - Westminster",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC852",
+   "variantId": "47462208536743",
+   "title": "AquaFix Luxury Vinyl Series - Buckingham",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC830",
+   "variantId": "47462208995495",
+   "title": "AquaFix Luxury Vinyl Series - Darlington",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC831",
+   "variantId": "47462209388711",
+   "title": "AquaFix Luxury Vinyl Series - Harrow",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC832",
+   "variantId": "47462209781927",
+   "title": "AquaFix Luxury Vinyl Series - Devon",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC833",
+   "variantId": "47462210273447",
+   "title": "AquaFix Luxury Vinyl Series - Halton",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC834",
+   "variantId": "47462210666663",
+   "title": "AquaFix Luxury Vinyl Series - Mole Valley",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC839",
+   "variantId": "47462211125415",
+   "title": "AquaFix Luxury Vinyl Series - Melrose",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC840",
+   "variantId": "47462211518631",
+   "title": "AquaFix Luxury Vinyl Series - Torbay",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC871",
+   "variantId": "50954020126887",
+   "title": "AquaFix Vinyl Plank: LVP Studio Series - Greenwich",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 46.7,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 62.76,
+   "price": 109.88
+  },
+  {
+   "sku": "EC872",
+   "variantId": "50954020159655",
+   "title": "AquaFix Vinyl Plank: LVP Studio Series - Lancaster",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 46.7,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 62.76,
+   "price": 109.88
+  },
+  {
+   "sku": "EC873",
+   "variantId": "50954020225191",
+   "title": "AquaFix Vinyl Plank: LVP Studio Series - Oslo",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 46.7,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 62.76,
+   "price": 109.88
+  },
+  {
+   "sku": "EC874",
+   "variantId": "50954020421799",
+   "title": "AquaFix Vinyl Plank: LVP Studio Series - Yorkshire",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 46.7,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 62.76,
+   "price": 109.88
+  },
+  {
+   "sku": "EC875",
+   "variantId": "50954020618407",
+   "title": "AquaFix Vinyl Plank: LVP Studio Series - Portofino",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 46.7,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 62.76,
+   "price": 109.88
+  },
+  {
+   "sku": "EC8831",
+   "variantId": "50954020782247",
+   "title": "AquaFix Vinyl Tile: Smart Tile (LVP) Series - Dove Nova",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 40.9,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.8,
+   "price": 101.2
+  },
+  {
+   "sku": "EC8833",
+   "variantId": "50954021109927",
+   "title": "AquaFix Vinyl Tile: Smart Tile (LVP) Series - Classico Carrara",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 40.9,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.8,
+   "price": 101.2
+  },
+  {
+   "sku": "EC8834",
+   "variantId": "50954021142695",
+   "title": "AquaFix Vinyl Tile: Smart Tile (LVP) Series - Limestone",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 40.9,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.8,
+   "price": 101.2
+  },
+  {
+   "sku": "EC8835",
+   "variantId": "50954021208231",
+   "title": "AquaFix Vinyl Tile: Smart Tile (LVP) Series - Loft",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 40.9,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.8,
+   "price": 101.2
+  },
+  {
+   "sku": "EC8838",
+   "variantId": "50954021240999",
+   "title": "AquaFix Vinyl Tile: Smart Tile (LVP) Series - Milano",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 40.9,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.8,
+   "price": 101.2
+  },
+  {
+   "sku": "EC6631",
+   "variantId": "50954021273767",
+   "title": "AquaFix Vinyl Tile: Smart Tile (Dryback) Series - Dove Nova",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 26.6,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.24,
+   "price": 100.08
+  },
+  {
+   "sku": "EC6633",
+   "variantId": "50954021306535",
+   "title": "AquaFix Vinyl Tile: Smart Tile (Dryback) Series - Classico Carrara",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 26.6,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.24,
+   "price": 100.08
+  },
+  {
+   "sku": "EC6634",
+   "variantId": "50954021339303",
+   "title": "AquaFix Vinyl Tile: Smart Tile (Dryback) Series - Limestone",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 26.6,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.24,
+   "price": 100.08
+  },
+  {
+   "sku": "EC6635",
+   "variantId": "50954021372071",
+   "title": "AquaFix Vinyl Tile: Smart Tile (Dryback) Series - Loft",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 26.6,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.24,
+   "price": 100.08
+  },
+  {
+   "sku": "EC6638",
+   "variantId": "50954021404839",
+   "title": "AquaFix Vinyl Tile: Smart Tile (Dryback) Series - Milano",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 26.6,
+   "dimsIn": {
+    "length": 25,
+    "width": 13,
+    "height": 3
+   },
+   "listCost": 57.24,
+   "price": 100.08
+  },
+  {
+   "sku": "EC631",
+   "variantId": "50954021437607",
+   "title": "AquaFix Vinyl Plank: Dryback 2.5 Series - Coppinwood",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 33.8,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 59.35,
+   "price": 103.78
+  },
+  {
+   "sku": "EC632",
+   "variantId": "50954021535911",
+   "title": "AquaFix Vinyl Plank: Dryback 2.5 Series - Shaughnessy",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 33.8,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 59.35,
+   "price": 103.78
+  },
+  {
+   "sku": "EC633",
+   "variantId": "50954021601447",
+   "title": "AquaFix Vinyl Plank: Dryback 2.5 Series - Mount Bruno",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 33.8,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 59.35,
+   "price": 103.78
+  },
+  {
+   "sku": "EC634",
+   "variantId": "50954021634215",
+   "title": "AquaFix Vinyl Plank: Dryback 2.5 Series - Blackhawk",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 33.8,
+   "dimsIn": {
+    "length": 49,
+    "width": 8,
+    "height": 3
+   },
+   "listCost": 59.35,
+   "price": 103.78
+  },
+  {
+   "sku": "EC836",
+   "variantId": "50954021699751",
+   "title": "AquaFix Vinyl Plank: Luxury Vinyl Series - Norwich",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  },
+  {
+   "sku": "EC837",
+   "variantId": "50954021732519",
+   "title": "AquaFix Vinyl Plank: Luxury Vinyl Series - Cardiff",
+   "vendor": "Unifloor",
+   "supplier": "unifloor",
+   "lb": 48.5,
+   "dimsIn": {
+    "length": 61,
+    "width": 10,
+    "height": 3
+   },
+   "listCost": 65.03,
+   "price": 113.85
+  }
+ ]
+}

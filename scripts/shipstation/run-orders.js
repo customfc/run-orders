@@ -1115,7 +1115,14 @@ async function runOrders({ dryRun = false, filterOrderNumber = null, onProgress 
         .map((it) => ({ sku: it.sku, name: it.name || null, qty: it.quantity || 1 }));
       // All-sample orders belong to the sample desk (lib/sample-desk.js); the flag lets lib/pipeline.js skip the page.
       const allSamples = (order.items || []).length > 0 && (order.items || []).every((it) => sampleOf(it) || /^order a sample$/i.test(String(it.name || '').trim()));
-      rejected.push({ orderNumber: order.orderNumber, reason: failures.join('; '), _suggestInputs: failureItems, ...(unmappedItems.length ? { unmappedItems } : {}), ...(allSamples ? { sample: true } : {}) });
+      // Parcel flooring (+ sample pieces) belongs to the floor desk (lib/floor-desk.js, data/floor-parcel.json).
+      let floorParcel = false;
+      try {
+        const fdesk = require('../../lib/floor-desk');
+        const c = fdesk.classifyItems(order.items, fdesk.loadCatalog(), (it) => Boolean(sampleOf(it)) || /^order a sample$/i.test(String(it.name || '').trim()));
+        floorParcel = c.floor.length > 0 && c.other.length === 0;
+      } catch { floorParcel = false; }
+      rejected.push({ orderNumber: order.orderNumber, reason: failures.join('; '), _suggestInputs: failureItems, ...(unmappedItems.length ? { unmappedItems } : {}), ...(allSamples ? { sample: true } : {}), ...(floorParcel ? { floorParcel: true } : {}) });
       continue;
     }
     const fixedWarehouseIds = [...new Set(fixedWarehouseItems.map((item) => item.warehouseId))];
