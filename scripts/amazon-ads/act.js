@@ -54,7 +54,7 @@ function defaultAlert() {
   };
 }
 
-async function run(args, { now = new Date(), client: givenClient, sendAlert = defaultAlert(), log = console.log, env = process.env } = {}) {
+async function run(args, { now = new Date(), client: givenClient, sendAlert = defaultAlert(), log = console.log, env = process.env, db: givenDb, beRows: givenBeRows } = {}) {
   const config = U.loadConfig(args.config || U.CONFIG_PATH);
   const today = args.today || U.todayVancouver(now);
   if (!U.isYmd(today)) throw new Error(`--today must be YYYY-MM-DD, got ${today}`);
@@ -82,8 +82,8 @@ async function run(args, { now = new Date(), client: givenClient, sendAlert = de
     db = fx.db; beRows = fx.beRows; accountBE = fx.accountBE;
     fixtureInfo = { dir: args.fixture, variant: fx.variant };
   } else {
-    db = require('../../lib/analytics-db').open();
-    beRows = db.prepare('SELECT * FROM v_ads_asin_breakeven').all();
+    db = givenDb || require('../../lib/analytics-db').open();
+    beRows = givenBeRows || db.prepare('SELECT * FROM v_ads_asin_breakeven').all();
     accountBE = econ.accountBeFrom(beRows);
   }
   if (accountBE == null) throw new Error('no costed P&L rows: account break-even unknown');
