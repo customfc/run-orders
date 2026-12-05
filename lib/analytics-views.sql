@@ -24,6 +24,7 @@ DROP VIEW IF EXISTS v_money_daily;
 DROP VIEW IF EXISTS v_postal_heat;
 DROP VIEW IF EXISTS v_warehouse_split;
 DROP VIEW IF EXISTS v_sku_monthly_pnl;
+DROP VIEW IF EXISTS v_msku_asin;
 DROP VIEW IF EXISTS v_brand_monthly_pnl;
 DROP VIEW IF EXISTS v_shopify_order_pnl;
 DROP VIEW IF EXISTS v_shopify_monthly_pnl;
@@ -209,6 +210,32 @@ GROUP BY channel, fulfillment;
 -- Freight: forward-only, from inbound_shipment_lines when we have data
 -- Shopify side left for a future v2 (low volume right now)
 
+-- ── Seller SKU -> ASIN bridge ──────────────────────────────────────────────
+-- sku_map_canonical holds ONE amazon_msku per ASIN (sync-sku-map.js lets the
+-- FBA SKU from inventory_daily win), but an ASIN often sells under several
+-- seller SKUs (FBA, FBM, old listings). Joining the P&L on amazon_msku alone
+-- left every other SKU with no ASIN and no cost: B01EB8K754 sells as
+-- NX-1ENJ-I77V / FF-7ONF-9YLQ, its canonical msku became the FBA SKU
+-- 11458-DHERT102BW when inventory_daily started (2026-06-11), and the ASIN had
+-- no costed P&L rows from then on ($21K of Sep-Dec 2026 revenue on 25 SKUs had
+-- the same gap). Precedence: the canonical msku, else the ASIN the SKU was
+-- ordered under most often.
+CREATE VIEW v_msku_asin AS
+SELECT msku, asin FROM (
+  SELECT msku, asin,
+         ROW_NUMBER() OVER (PARTITION BY msku ORDER BY prio, n DESC, asin) AS rn
+  FROM (
+    SELECT amazon_msku AS msku, asin, 0 AS prio, 0 AS n
+      FROM sku_map_canonical
+     WHERE amazon_msku IS NOT NULL
+    UNION ALL
+    SELECT seller_sku, asin, 1, COUNT(*)
+      FROM amazon_order_items
+     WHERE seller_sku IS NOT NULL AND asin IS NOT NULL
+     GROUP BY seller_sku, asin
+  )
+) WHERE rn = 1;
+
 CREATE VIEW v_sku_monthly_pnl AS
 WITH amz AS (
   SELECT
@@ -290,7 +317,8 @@ items AS (
     WHERE p.seller_sku IS NOT NULL
       AND p.fee_type = 'ItemPrice:Principal'
   ) e
-  LEFT JOIN sku_map_canonical sm ON sm.amazon_msku = e.seller_sku
+  LEFT JOIN v_msku_asin ma ON ma.msku = e.seller_sku
+  LEFT JOIN sku_map_canonical sm ON sm.asin = ma.asin
   LEFT JOIN item_costs ic_via_map ON ic_via_map.sku = sm.sf_item_name
   LEFT JOIN item_costs ic_direct ON ic_direct.sku = e.seller_sku
   WHERE e.seller_sku IS NOT NULL
@@ -356,7 +384,7 @@ labels AS (
 SELECT
   COALESCE(amz.sku, items.sku)                                AS sku,
   COALESCE(amz.month, items.month)                            AS month,
-  sm2.asin                                                    AS asin,
+  COALESCE(sm2.asin, ma2.asin)                                AS asin,
   sm2.brand                                                   AS brand,
   sm2.category                                                AS category,
   sm2.product_name                                            AS product_name,
@@ -401,7 +429,8 @@ LEFT JOIN items   ON items.sku = amz.sku AND items.month = amz.month
 LEFT JOIN storage ON storage.sku = amz.sku AND storage.month = amz.month
 LEFT JOIN freight ON freight.sku = amz.sku AND freight.month = amz.month
 LEFT JOIN labels  ON labels.sku = amz.sku AND labels.month = amz.month
-LEFT JOIN sku_map_canonical sm2 ON sm2.amazon_msku = amz.sku;
+LEFT JOIN v_msku_asin ma2 ON ma2.msku = amz.sku
+LEFT JOIN sku_map_canonical sm2 ON sm2.asin = ma2.asin;
 
 -- ── Brand-level P&L (rollup of SKU P&L) ────────────────────────────────────
 
@@ -751,7 +780,8 @@ SELECT
     ELSE 0
   END                                                  AS writeoff_cost
 FROM matched m
-LEFT JOIN sku_map_canonical sm ON sm.amazon_msku = m.sku
+LEFT JOIN v_msku_asin ma ON ma.msku = m.sku
+LEFT JOIN sku_map_canonical sm ON sm.asin = ma.asin
 LEFT JOIN item_costs ic ON ic.sku = m.sku;
 
 -- ── Amazon Ads: per-ASIN break-even (spec §5) ──────────────────────────────
