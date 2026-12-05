@@ -295,3 +295,30 @@ recommendations, creating campaigns, Amazon Business bids, budget rules, any das
   the /14 and would fire on day one, R3 fired on 8 clicks, and several golden-test claims were false. v2 adopts the
   fixes above; cuts R8, R4's recreate, R9's bid loop, the history table, the 24-month backfill, Buy Box work, TACoS
   and the jsonl log. Added: tax factor on ad cost, window ending 7 days ago, 75% pause breaker.
+- Build 2026-12-04 (Opus 5.5, branch `amazon-ads-optimizer`): everything but live API access. Interpretations and
+  differences, so the next reader doesn't have to dig:
+  - API shapes from the OpenAPI files: keyword targets are `targetDetails.keywordTarget.{keyword, matchType}` (not
+    `targetDetails.{keyword, matchType}`); negative exact = `negative: true` + matchType `EXACT`; a placement update
+    sends the campaign's whole `placementBidAdjustments` list (unconfirmed whether a partial list would clear others).
+  - Report fields still unknown (`scripts/amazon-ads/fields.json` null until `fields-probe.js` sees Amazon accept
+    one): target id, ad id, advertised ASIN/SKU, placement, promoted/halo sales, the SP ad-product filter field.
+    Without a target id, target/search-term rows join entities on (ad group, normalised keyword, match type).
+  - F2 fixed in code (`v_msku_asin`): the P&L now maps every seller SKU to its ASIN. F1 costs found (none written).
+  - R6 rebase: also scales an R4 bid set the same run and R4 creates in that campaign (TOS stays where R4 put it);
+    skips targets this run pauses; includes enabled targets in paused ad groups. R7 still runs in a rebased campaign
+    (cuts and pauses only), on the rebased bid, as one write; a dropped R4/R7 bid falls back to the plain rebase.
+  - R7 clamp (bid x (1 + TOS%) <= break-even CPC, floor $0.15) applies to holds too; G3 still limits it to x0.75 a
+    week. 0 purchases and spend under CPA holds (ACoS undefined). Reversal check ignores rebases.
+  - R3 protects every term that qualifies for R4, even when the harvest waits (cost_missing or a guard).
+  - R4 harvests in the ad group with the most purchases for the term, and only if it qualifies there. The new
+    keyword is the search term as typed (e.g. keeps "&"); matching uses the normalised text.
+  - R5 judges per (ad group, ASIN), all SKUs of the ASIN together; "2 enabled product ads" = 2 distinct ASINs.
+  - G2 breaker measure: share of the last 30 days' product-ad-level spend removed, per ad group
+    1 - (1 - paused keyword share)(1 - paused ad share). A plain sum double-counts (fixtures: 89% naive vs 72.7%).
+  - C1 drops positive creates only; R3 negatives are never dropped. G2's cap counts an R4 harvest (re-enable +
+    bid) as one.
+  - Golden results that differ from section 14 (fixtures, `scripts/amazon-ads/golden.test.js`): G3 caps the
+    "schluter drain" raise at $0.97 (target $1.29), then the R6 rebase makes it $0.56; as-is Smart Thermostat is
+    not cost_missing (46.6% < 50%), so "ditra heat thermostat" is re-enabled in both variants; R5 also pauses
+    B018A1IG4M (both variants) and B0039ZDMLC (fixed, real BE 8.5%); SCHLUTER top of search is +73% (campaign BE
+    15.0%), just under "roughly +75 to +90".

@@ -66,6 +66,19 @@ function summarise(changes, afterOf) {
   return { total: changes.length, counts, items: [...items, ...groups], more: Math.max(0, rest.length - MAX_ITEMS) };
 }
 
+// "145 keywords paused, 13 bids cut, ..." in Mac's words, biggest first.
+function plainCounts(changes) {
+  const words = { pause: 'paused', cut: 'bids cut', raise: 'bids raised', enable: 'exact keywords turned back on', create: 'exact keywords added', negative: 'negative keywords added', rebase: 'bids lowered so top-of-search raises stay level', placement: 'top-of-search settings raised' };
+  const n = {};
+  for (const c of changes) n[c.kind] = (n[c.kind] || 0) + 1;
+  const pausedAds = changes.filter((c) => c.kind === 'pause' && c.entityType === 'ad').length;
+  const parts = Object.entries(n).sort((a, b) => b[1] - a[1]).map(([k, v]) => {
+    if (k === 'pause') return [pausedAds && `${pausedAds} product ads paused`, v - pausedAds && `${v - pausedAds} keywords paused`].filter(Boolean).join(', ');
+    return `${v} ${words[k] || k}`;
+  });
+  return parts.join(', ');
+}
+
 function buildWeekly({ db, today, monday, plan, execution, config, isBrand, mode, accountBE, notes = [] }) {
   const y = addDays(today, -1);
   const out = {
@@ -93,18 +106,18 @@ function buildWeekly({ db, today, monday, plan, execution, config, isBrand, mode
   if (plan) {
     if (mode !== 'live') {
       const s = summarise(plan.changes, (c) => c.after);
-      out.needsYes.push({ type: 'go-live', why: `Dry run: ${plan.changes.length} changes planned (${Object.entries(s.counts).map(([k, v]) => `${k} ${v}`).join(', ')}). Nothing was written; Mac's yes turns on config.live.`, planned: s });
+      out.needsYes.push({ type: 'go-live', why: `Not switched on yet, so nothing changed on Amazon. It would make ${plan.changes.length} changes: ${plainCounts(plan.changes)}. Your yes switches it on.`, planned: s });
     }
     for (const n of plan.needsYes) {
       if (n.type === 'harvest-waits-for-cost') continue;
       out.needsYes.push({ type: n.type, why: n.why });
     }
     const waits = plan.needsYes.filter((n) => n.type === 'harvest-waits-for-cost');
-    if (waits.length) out.needsYes.push({ type: 'harvest-waits-for-cost', why: `${waits.length} proven search terms wait for product costs (cost_missing ad group)`, terms: waits.slice(0, 8).map((w) => w.label) });
+    if (waits.length) out.needsYes.push({ type: 'harvest-waits-for-cost', why: `${waits.length} search terms that sell well wait for product costs before they get their own exact keyword`, terms: waits.slice(0, 4).map((w) => w.label.replace(/ \[EXACT\] in .*$/, '')) });
     if (plan.freshness && !plan.freshness.ok) out.needsYes.push({ type: 'stale-data', why: `nothing written: ${plan.freshness.problems.join('; ')}` });
   }
   if (out.reconcile.over5pct) out.notes.push(`Campaign and keyword totals differ by ${(out.reconcile.gap * 100).toFixed(1)}% over 30 days ($${out.reconcile.campaignSpend} vs $${out.reconcile.targetSpend}).`);
   return out;
 }
 
-module.exports = { buildWeekly, totals, brandSplit, reconcile, summarise, SCHEMA };
+module.exports = { buildWeekly, plainCounts, totals, brandSplit, reconcile, summarise, SCHEMA };
