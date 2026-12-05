@@ -298,7 +298,7 @@ test('C1: projected spend over the ceiling drops raises/creates/re-enables and s
   assert.strictEqual(byRule(ok, 'R4').length, 1);
 });
 
-test('G2: more than the cap of positive changes waits; pauses covering > 75% of spend trip the breaker', () => {
+test('G2: more than the cap of positive changes waits; pauses covering > 85% of spend trip the breaker', () => {
   const w = base().term('g1', 'c1', 'kerdi drain', { clicks: 10, cost: 2, purchases: 2, sales: 400 }).term('g1', 'c1', 'kerdi band', { clicks: 10, cost: 2, purchases: 2, sales: 300 });
   const p = w.plan({ be: BE, config: { maxPositiveWrites: 1 } });
   assert.deepStrictEqual(byRule(p, 'R4').map((c) => c.after.keyword), ['kerdi drain'], 'highest sales first');
@@ -323,7 +323,7 @@ test('G2 coverage: a paused ad and paused keywords in one ad group are not doubl
   const p = w.plan({ be: { A1: 0.05, A2: 0.15 } }); // R1 pauses a1 (half the ad spend), R2 pauses t1 (half the keyword spend)
   assert.strictEqual(p.g2.pausedShare, 0.75, '1 - (1 - 0.5)(1 - 0.5)');
   assert.strictEqual(p.g2.naiveShare, 1);
-  assert.strictEqual(p.g2.breaker, false, 'exactly 75% does not trip');
+  assert.strictEqual(p.g2.breaker, false, '75% is under the 85% line, does not trip');
 });
 
 test('G6: only the allowed change kinds pass', () => {

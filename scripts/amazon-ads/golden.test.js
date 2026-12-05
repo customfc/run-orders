@@ -125,7 +125,7 @@ test('golden fixed: R6 raises top of search in SCHLUTER and Aqua Mix with bids x
   assert.ok(reb.every((c) => Math.abs(c.after - Math.max(0.05, U.round2(c.before * 0.5781))) < 0.011));
 });
 
-test('golden: raises + creates + re-enables <= 40 and the 75% breaker does not trip', () => {
+test('golden: raises + creates + re-enables <= 40 and the 85% breaker does not trip', () => {
   for (const v of ['fixed', 'as-is']) {
     const p = planFor(v);
     assert.ok(p.g2.kept <= 40, v);

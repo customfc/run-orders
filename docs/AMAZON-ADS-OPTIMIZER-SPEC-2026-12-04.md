@@ -198,7 +198,7 @@ mapei, perfect level, pl master`. ASIN-shaped terms (`^b0[0-9a-z]{8}$`) count as
 ## 10. Guards
 - **G1** `act.js` is dry by default. Writes need `--live` and `config.live: true`. `AMZ_ADS_ACT_DISABLED=1` blocks all.
 - **G2** At most 40 raises + creates + re-enables per run (pauses, cuts and negatives first; the rest waits). Pauses,
-  cuts and negatives are uncapped, **but** if this run's pauses would cover > 75% of the last 30 days' spend, write
+  cuts and negatives are uncapped, **but** if this run's pauses would cover > 85% of the last 30 days' spend, write
   nothing and alert (a bug, not a cleanup).
 - **G3** Per target per week, bid change limited to x0.75 to x1.2 (R6 rebase exempt).
 - **G4** Skip any entity changed by the optimizer or the console in the last 14 days (28 for placement). Rebases
@@ -267,7 +267,7 @@ dated rows**.
 - R6 sets TOP_OF_SEARCH in SCHLUTER (roughly +75% to +90% depending on its BE_eff; product pages run 19.4% ACoS) and
   Aqua Mix (+100%, m hits the 0.5 floor at 186% product-page ACoS) with bids x m; the presets campaign doesn't
   qualify (top-of-search ACoS 58%).
-- Raises + creates + re-enables <= 40; G2's 75% breaker doesn't trip.
+- Raises + creates + re-enables <= 40; G2's 85% breaker doesn't trip.
 **Unit tests per rule:** thresholds exactly at the limit, `cost_missing` ad group (50% line), BE > 35%, hold list,
 entity changed 13 vs 15 days ago, purchases 170 vs 190 days ago, 9 vs 10 clicks since last change, direction
 reversal at 27 vs 29 days, R6 + R7 same campaign, R3 vs R4 same term.
@@ -322,3 +322,6 @@ recommendations, creating campaigns, Amazon Business bids, budget rules, any das
     not cost_missing (46.6% < 50%), so "ditra heat thermostat" is re-enabled in both variants; R5 also pauses
     B018A1IG4M (both variants) and B0039ZDMLC (fixed, real BE 8.5%); SCHLUTER top of search is +73% (campaign BE
     15.0%), just under "roughly +75 to +90".
+- 2026-12-05 (orchestrator, after the build): pause breaker raised from 75% to 85%. The golden first-run cleanup
+  measures 72.7% of 30-day spend, so live data could trip 75% and block the cleanup it's meant to allow; 85% still
+  catches a runaway that pauses nearly everything.

@@ -82,7 +82,7 @@ const CONFIG_DEFAULTS = {
   monthlyCeiling: 1000,
   taxCostFactor: 1.07,
   maxPositiveWrites: 40,
-  pauseBreakerShare: 0.75,
+  pauseBreakerShare: 0.85,
   brandTokens: [],
   brandTokensFromSkuMapDeny: [],
   hold: {},
