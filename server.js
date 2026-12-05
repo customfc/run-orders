@@ -2633,8 +2633,26 @@ schedule('30 8 * * 1-5', () => sampleWatch('08:30 weekday'), TZ);
 // back and forth". Every 30 min, 07:10-18:40 BC. Shadow (logs only) unless SAMPLE_DESK_LIVE=1.
 let sampleDeskBusy = false;
 let sampleDeskFailMailed = null;
+// Floor desk (lib/floor-desk.js) runs right after it in the same slot: same state file, same dock pickups, so never
+// concurrently. 1 to 3 box flooring orders -> UPS labels from the vendor dock, pickup, vendor email, Shopify fulfil.
+// Shadow (logs only) unless FLOOR_DESK_LIVE=1.
+let floorDeskFailMailed = null;
+async function floorDeskPass() {
+  if (process.env.FLOOR_DESK_LIVE !== '1') return;
+  try { await require('./lib/floor-desk').tick({ live: true, log: (s) => console.log(`[floor-desk] ${s}`) }); }
+  catch (err) {
+    console.error('[floor-desk] failed:', err.message);
+    audit.log({ action: 'floor-desk-failed', error: String(err.message).slice(0, 500) });
+    const day = new Date().toISOString().slice(0, 10);
+    if (floorDeskFailMailed !== day) {
+      floorDeskFailMailed = day;
+      require('./lib/emailer').sendEmail({ to: process.env.SAMPLE_DESK_EMAIL || 'mac@customfc.ca', subject: 'Floor desk is failing', text: `The floor desk pass failed: ${err.message}\n\nParcel flooring orders are not being shipped until this is fixed. It retries every 30 minutes; this email goes out once a day.` }).catch(() => {});
+    }
+  }
+}
 schedule('10,40 7-18 * * *', async () => {
-  if (sampleDeskBusy || process.env.SAMPLE_DESK_LIVE !== '1') return;
+  if (sampleDeskBusy) return;
+  if (process.env.SAMPLE_DESK_LIVE !== '1') { sampleDeskBusy = true; try { await floorDeskPass(); } finally { sampleDeskBusy = false; } return; }
   sampleDeskBusy = true;
   try { await require('./lib/sample-desk').tick({ live: true, log: (s) => console.log(`[sample-desk] ${s}`) }); }
   catch (err) {
@@ -2645,7 +2663,8 @@ schedule('10,40 7-18 * * *', async () => {
       sampleDeskFailMailed = day;
       require('./lib/emailer').sendEmail({ to: process.env.SAMPLE_DESK_EMAIL || 'mac@customfc.ca', subject: 'Sample desk is failing', text: `The sample desk pass failed: ${err.message}\n\nSample orders are not being asked for or answered until this is fixed. It retries every 30 minutes; this email goes out once a day.` }).catch(() => {});
     }
-  } finally { sampleDeskBusy = false; }
+  }
+  try { await floorDeskPass(); } finally { sampleDeskBusy = false; }
 }, TZ);
 schedule('0 10 * * 6', () => morningStaleScan('10:00 Saturday'), TZ);
 schedule('0 10 * * 0', () => morningStaleScan('10:00 Sunday'), TZ); // weekend pileups must not wait until Monday to surface
