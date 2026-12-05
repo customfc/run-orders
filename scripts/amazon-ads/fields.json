@@ -1,0 +1,33 @@
+{
+  "_doc": "Report field names for the Amazon Ads API v1 reports (spec section 3). 'fields' maps our logical names to Amazon's. Confirmed ones are from Amazon's docs (2026-12-04); null ones are not known yet and are filled in only by scripts/amazon-ads/fields-probe.js from a report Amazon accepted, never guessed. A table whose required field is null is not pulled (G8 then blocks writes).",
+  "fields": {
+    "date": "date.value",
+    "campaignId": "campaign.id",
+    "campaignName": "campaign.name",
+    "campaignBudget": "campaign.budgetAmount",
+    "adGroupId": "adGroup.id",
+    "adGroupName": "adGroup.name",
+    "searchTerm": "searchTerm.value",
+    "targetValue": "target.value",
+    "targetMatchType": "target.matchType",
+    "impressions": "metric.impressions",
+    "clicks": "metric.clicks",
+    "cost": "metric.totalCost",
+    "purchases": "metric.purchases",
+    "sales": "metric.sales",
+    "units": "metric.unitsSold",
+    "purchasesFromClicks": "metric.purchasesFromClicks",
+    "salesFromClicks": "metric.salesFromClicks",
+    "targetId": null,
+    "adId": null,
+    "advertisedAsin": null,
+    "advertisedSku": null,
+    "placement": null,
+    "salesPromoted": null,
+    "salesHalo": null,
+    "adProductFilter": null
+  },
+  "attributionWindow": null,
+  "probedAt": null,
+  "probeLog": []
+}

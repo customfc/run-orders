@@ -14,6 +14,8 @@
  *   3. shopify        — Shopify orders (independent)
  *   4. item-costs     — SF cost refresh (independent, quick)
  *   5. snapshots      — FBA JSON → DB (reads latest morning-pull output)
+ *   6. amazon-ads     — Sponsored Products reports + entities (skips itself, ok, until the
+ *                       AMAZON_ADS_* credentials exist; docs/AMAZON-ADS-OPTIMIZER-SPEC-2026-12-04.md)
  *
  * Usage:
  *   node scripts/etl/run-all.js                    # all steps
@@ -35,6 +37,7 @@ const STEPS = [
   { name: 'shipping-labels',       mod: './sync-shipping-labels',       supportsBackfill: true },
   { name: 'amazon-returns',        mod: './sync-amazon-returns',        supportsBackfill: true },
   { name: 'snapshots',             mod: './sync-snapshots',             supportsBackfill: false },
+  { name: 'amazon-ads',            mod: './sync-amazon-ads',            supportsBackfill: false }, // backfill: scripts/amazon-ads/backfill.js
 ];
 
 function parseArgs() {
@@ -72,8 +75,10 @@ async function runStep(step, args) {
     const resolved = require.resolve(step.mod, { paths: [__dirname] });
     delete require.cache[resolved];
     const mod = require(step.mod);
-    await mod.main();
+    const ret = await mod.main();
     result = { ok: true, durationMs: Date.now() - startedAt };
+    // A step can stand itself down (e.g. amazon-ads before its credentials exist): ok, not a page.
+    if (ret && typeof ret.skipped === 'string') result.skipped = ret.skipped;
   } catch (e) {
     result = { ok: false, durationMs: Date.now() - startedAt, error: e.message };
   } finally {
@@ -102,7 +107,8 @@ async function main() {
     const r = await runStep(step, args);
     results.push({ step: step.name, ...r });
     const durSec = (r.durationMs / 1000).toFixed(1);
-    if (r.ok) console.log(`  ✓ ${step.name} (${durSec}s)`);
+    if (r.ok && r.skipped) console.log(`  - ${step.name} ${r.skipped}`);
+    else if (r.ok) console.log(`  ✓ ${step.name} (${durSec}s)`);
     else console.log(`  ✗ ${step.name} (${durSec}s) — ${r.error}`);
   }
 
