@@ -78,3 +78,6 @@ data/premap-catalog/
 
 # Amazon Ads optimizer outputs (plans, done files, email JSON, backfill state)
 data/amazon-ads/
+
+# Pending Amazon shipment tax records and frozen per-order allocations
+data/amazon-tax-queue.sqlite*
