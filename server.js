@@ -2830,6 +2830,35 @@ async function runCounterReturns(source) {
 }
 schedule('7,37 * * * *', () => runCounterReturns('30-min'), TZ);
 
+// Shopify return requests (lib/shopify-returns.js, Mac 2026-12-11 after #1481-R1 sat REQUESTED 9 days): every
+// REQUESTED return gets the Amazon returns policy. No carrier scan = decline + order-autocancel; cheap/consumable =
+// approve, refund Shopify's suggested amount, close, email from hello@; worth getting back = approve + the #1476
+// mail-back email to the branch that shipped it (counter-returns runs it from there); anything else = Mac, once.
+// Still REQUESTED after 24 h = listed to Mac daily. Every 30 min; SHADOW (state only) unless SHOPIFY_RETURNS_LIVE=1.
+let shopifyReturnsBusy = false;
+let lastShopifyReturnsAlert = { sig: '', at: 0 };
+async function runShopifyReturns(source) {
+  if (pipelineActive || shopifyReturnsBusy) return;
+  shopifyReturnsBusy = true;
+  try {
+    const sr = require('./lib/shopify-returns');
+    const r = await sr.run({ io: sr.createIo() });
+    if (r.performed.length || r.errors.length || r.held.length) audit.log({ action: 'shopify-returns-tick', source, live: r.live, performed: r.performed, held: r.held.map((h) => h.return), errors: r.errors });
+    if (r.errors.length) {
+      console.error('[shopify-returns]', JSON.stringify(r.errors).slice(0, 500));
+      const sig = [...new Set(r.errors.map((e) => `${e.order || ''} ${e.key}: ${String(e.error).slice(0, 120)}`))].sort().join('\n');
+      if (sig !== lastShopifyReturnsAlert.sig || Date.now() - lastShopifyReturnsAlert.at >= 86400e3) {
+        lastShopifyReturnsAlert = { sig, at: Date.now() };
+        await require('./lib/emailer').sendEmail({ to: process.env.MAC_CC_EMAIL || 'mac@customfc.ca', subject: `Shopify returns: ${r.errors.length} error${r.errors.length === 1 ? '' : 's'} (${source})`,
+          text: `${sig}\n\nNothing past the failed step was done; it is retried every 30 min (a money or email step that may have happened is held, never retried).` }).catch(() => {});
+      }
+    }
+  } catch (err) {
+    console.error(`[shopify-returns ${source}] failed:`, err.message);
+  } finally { shopifyReturnsBusy = false; }
+}
+schedule('22,52 * * * *', () => runShopifyReturns('30-min'), TZ);
+
 // Amazon returns autopilot (lib/amazon-returns-autopilot.js, docs/RETURNS.md): every open MFN return gets a refund
 // without return (cheap / consumable), a prepaid Purolator label to the branch that shipped it (refund on first scan),
 // or a hold Mac approves with one tap. Every 2 h, 06:40-16:40 BC. SHADOW unless RETURNS_AUTOPILOT_LIVE=1; Salesforce

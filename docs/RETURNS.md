@@ -97,3 +97,43 @@ node --test lib/amazon-returns-autopilot.test.js
 
 `scripts/ops/returns-triage.js` and `returns-label.js` (2026-08) are the older read-only triage and a label
 buyer that never ran live; the autopilot replaces both.
+
+# Shopify return requests
+
+`lib/shopify-returns.js`, CLI `scripts/ops/shopify-returns.js`, every 30 min from `server.js` (:22 and :52).
+
+**Why (2026-12-11):** #1481-R1, a $28.81 Mapei Grout Refresh, sat REQUESTED from 12-02 to 12-11. A customer's
+self-serve return request never emails hello@, so the ticket desk, order-autocancel (desk emails only, #1462) and
+counter-returns (starts at an APPROVED return) never saw it.
+
+Each REQUESTED return gets the Amazon policy above, as is (`policy`, `decide`, `CONSUMABLE`, the same `RETURNS_*`
+env thresholds), on the refund Shopify shows the customer: tax-in paid price less Shopify's restocking fee
+(#1481: $28.81 + $4.03 HST - $2.89 = $29.95).
+
+| Request | Action |
+|---|---|
+| No carrier scan yet (order-autocancel's own test: every fulfillment is a label we bought, label-only events) and the request covers the whole order | Decline the request (no Shopify email, as #1462), `scripts/ops/order-autocancel.js --commit` with all its limits, one email "we caught it, cancelled, refunded $X" |
+| Same, but order-autocancel holds, or the request covers part of the order | Held |
+| Returnless per the policy (at or under $60, consumable at or under $150) | `returnApproveRequest`, `returnRefund` for exactly Shopify's `suggestedRefund` (held if it differs from the request's figure by over 2 cents, or has more than one payment), `returnClose`, one email from hello@ "no need to send it back" |
+| Worth getting back | Approve + the #1476 mail-back email ("CFC RETURNS #n / c/o Prosol <branch> / <street>") to the branch ShipStation's warehouseId says shipped it; counter-returns' `findMailBack` reads that email and runs the rest (heads-up, tracking, "has it arrived?", refund, close) |
+| Damage / defect / wrong item / not as described (reason or note), a refund on the order since the request, a dispute, cancelled order, over the $600 auto cap or the $1,000 daily cap, request older than 14 days (policy's stale rule), a counter or other pickup, not shipped from a Prosol branch, can't tell whether it moved, any error | Held: one email to Mac per return per reason with the next step |
+| Not REQUESTED any more, or the items already refunded | Skipped |
+
+Safety net: anything still REQUESTED after 24 h (`SHOPIFY_RETURNS_STALE_HOURS`) is listed to Mac, once a day each.
+
+Customer emails go from hello@ through the yourfloors-cs Graph login in a child process
+(`CS_GRAPH_STATE=data/graph-state-desk.json`, `sendReply`), plain text, signed "Thanks, Mac"; Mac's go through `emailer`.
+Every write is journalled in `data/shopify-returns.json` (`pending` before, `done` after). A step found pending on a
+later run is checked against Shopify (approve, decline, close, refund: a refund on the order since the attempt counts as
+done); a customer email or order-autocancel run that can't be proved stops the return for Mac and is never retried.
+
+- `SHOPIFY_RETURNS_LIVE=1`: approve, decline, refund, close, cancel, emails. Without it SHADOW: the plan, with each
+  email's text, is written to the state file and nothing is sent or changed.
+
+```sh
+node scripts/ops/shopify-returns.js                              # SHADOW pass (state only)
+node scripts/ops/shopify-returns.js --dry                        # same, no state written
+node scripts/ops/shopify-returns.js --order=1481 --as-requested  # dry harness: decide it as on the day it was requested
+node scripts/ops/shopify-returns.js --state
+node --test lib/shopify-returns.test.js
+```
