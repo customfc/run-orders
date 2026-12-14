@@ -152,3 +152,21 @@ Total cost $2,755.74, sales $23,938.85 (promoted $16,361 / halo $7,578), 140 pur
 - Paused "Aqua Mix / Cleaners & Problem Solvers" ad group holds B000CCOHCS and 12 other Aqua Mix ASINs with 19 keywords.
 
 Build spec from all of this: `docs/AMAZON-ADS-OPTIMIZER-SPEC-2026-12-04.md`.
+
+## Changes applied (2026-12-14)
+
+Mac approved all six Phase 2 changes on 2026-12-14. They went in as a Campaign Manager bulk upload, because there are still no Ads API keys.
+
+- File: `amazon-ads-upload-2026-12-14.xlsx` (laptop ~/Downloads; built by `data/amazon-ads/build-upload-2026-12-14.py` from the 12-04 bulk sheet).
+- Uploaded 2026-12-14 at 11:55 AM PT under Doug@customfc.ca. Bulk operation ID 53772636-b255-4078-bf0b-a890ebfe54df.
+- Result: **Success, 688 / 688 rows processed, no error report.**
+
+What changed (all Update rows: IDs plus the one changed field):
+1. Presets grout-cleaner: the 9 keywords and the ad group default bid set to $0.55.
+2. Campaigns paused: FLOOR PROTECTOR, REDGARD, 2023 SHELF.
+3. Product ads paused: B07PVZ93TW, B07PMLHBJ3.
+4. 7 keywords paused.
+5. SCHLUTER and Aqua Mix keyword and target bids set to 0.65x (664 rows).
+6. placementTop +50% on both campaigns.
+
+Judge the results against the 60-day baseline in Phase 2 results (ACoS 11.4%), starting with a 2-week read on 2026-12-28.
