@@ -13,6 +13,20 @@
     "max_pkg_weight_lb": "Max package weight in lb when combining (used with heat_sheet)"
   },
   "mappings": {
+    "B071DWN8GX": {
+      "cost_cad": 236.58,
+      "retail_cad": 415.05,
+      "cost_source": "prosol-offers-loc10010",
+      "api_sku": "DHEHK24032",
+      "prosol_sku": "DHEHK24032",
+      "product": "Schluter - DITRA-HEAT CABLE 240V 105.8 FT",
+      "verified": true,
+      "brand": "schluter",
+      "schluter_item": "DHEHK24032",
+      "package_shape": "cable_kit",
+      "max_per_pkg": 2,
+      "note": "Amazon seller SKU = ASIN B071DWN8GX (listing \"DITRA-Heat-E DHEHK Cable All Sizes ... (DHEHK24032 240V (32.0 Ft2) 405W)\"); same item as DHEHK24032. Added 2026-12-16 after 3 orders got no PO (Nov 10, Nov 27, Dec 4)."
+    },
     "CCEGIGB2": {
       "api_sku": "CCEGIGB2",
       "prosol_sku": "CCEGIGB2",
