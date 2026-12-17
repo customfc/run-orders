@@ -879,7 +879,9 @@
     "postal_code": "V3M6G4",
     "shipstation_warehouse_id": 1639877,
     "non_prosol": true,
-    "vendor": "TREECO"
+    "vendor": "TREECO",
+    "drop_ship": true,
+    "email_greeting": "Hi Brianna,"
   },
   "json_edm": {
     "id": "json_edm",
