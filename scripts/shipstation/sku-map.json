@@ -13,6 +13,19 @@
     "max_pkg_weight_lb": "Max package weight in lb when combining (used with heat_sheet)"
   },
   "mappings": {
+    "B007IC8PKK": {
+      "api_sku": "NON_PROSOL",
+      "route_to": "TREECO_VAN",
+      "shipstation_warehouse_id": 1639877,
+      "product": "Bona Pro Series Hardwood Floor Care System 18in - Bilingual (E/F)",
+      "brand": "bona",
+      "treeco_sku": "WM710013399",
+      "vendor_item_id": "WM710013399",
+      "unit_cost": 53.97,
+      "unit_cost_source": "Treeco Amazon program Nov 2026 price list (case of 4)",
+      "verified": true,
+      "note": "Amazon seller SKU = ASIN B007IC8PKK (listing Bona Pro Series WM710013399 18-Inch Hardwood Floor Care System). Not on Prosol (their WM710013408 is the 16.5in Premium Mop, a different kit). Drop-ships from Treeco Delta (Mac 2026-12-17, order 701-4246141-4825866)."
+    },
     "B071DWN8GX": {
       "cost_cad": 236.58,
       "retail_cad": 415.05,
