@@ -24,7 +24,8 @@
       "unit_cost": 53.97,
       "unit_cost_source": "Treeco Amazon program Nov 2026 price list (case of 4)",
       "verified": true,
-      "note": "Amazon seller SKU = ASIN B007IC8PKK (listing Bona Pro Series WM710013399 18-Inch Hardwood Floor Care System). Not on Prosol (their WM710013408 is the 16.5in Premium Mop, a different kit). Drop-ships from Treeco Delta (Mac 2026-12-17, order 701-4246141-4825866)."
+      "note": "Amazon seller SKU = ASIN B007IC8PKK (listing Bona Pro Series WM710013399 18-Inch Hardwood Floor Care System). Not on Prosol (their WM710013408 is the 16.5in Premium Mop, a different kit). Drop-ships from Treeco Delta (Mac 2026-12-17, order 701-4246141-4825866).",
+      "po_vendor": "treeco"
     },
     "B071DWN8GX": {
       "cost_cad": 236.58,
