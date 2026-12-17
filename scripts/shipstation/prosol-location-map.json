@@ -881,6 +881,7 @@
     "non_prosol": true,
     "vendor": "TREECO",
     "drop_ship": true,
+    "vendor_name": "Treeco",
     "email_greeting": "Hi Brianna,"
   },
   "json_edm": {
