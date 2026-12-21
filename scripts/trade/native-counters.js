@@ -60,7 +60,9 @@ function addressFor(b) {
   const a = b.address || {};
   return { address1: a.street, city: a.city, provinceCode: a.province, zip: a.postal_code, countryCode: 'CA' };
 }
-const counters = (all) => all.filter((b) => b.enabled && ((!b.coast && b.map_key) || (b.coast && COAST_NAMES[b.code])));
+// pickup_checkout_only branches (2026-12-21, the cart's Free pickup button) are never Shopify locations: create and
+// pickup-on must not touch them (Shopify caps the number of locations; their stock goes through the Prosol feed).
+const counters = (all) => all.filter((b) => b.enabled && !b.pickup_checkout_only && ((!b.coast && b.map_key) || (b.coast && COAST_NAMES[b.code])));
 
 async function locations() {
   const d = await gql(`{ locations(first: 250, includeInactive: true) { nodes { id name isActive fulfillsOnlineOrders address { address1 city zip }

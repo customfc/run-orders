@@ -26,7 +26,8 @@ const branches = R.loadBranches();
 const code = (process.argv.includes('--counter') ? process.argv[process.argv.indexOf('--counter') + 1] : 'WCON').toUpperCase();
 const b = branches.find((x) => x.code === code);
 if (!b) throw new Error(`no branch ${code}`);
-const locGid = b.coast ? b.pickup_location_id : b.shopify_location_id;
+// A pickup_checkout_only branch (2026-12-21) is no Shopify location: the endpoint sends no *_location_id for it.
+const locGid = (b.coast ? b.pickup_location_id : b.shopify_location_id) || null;
 const counterName = b.coast ? (code === 'SECH' ? 'Sechelt warehouse' : 'Powell River showroom') : `${b.pickup_label} trade counter`;
 
 // Raw Shopify order, as the runner's ORDER_FIELDS query returns it for a paid pickup-checkout draft.
@@ -42,7 +43,7 @@ const rawMixed = (trimFo = 'OPEN', shipFo = 'OPEN') => ({
   customer: { firstName: 'Pat', lastName: 'Example', email: 'pat.example@example.com' },
   shippingAddress: { firstName: 'Pat', lastName: 'Example', city: 'Toronto', provinceCode: 'ON', zip: 'M5V 1A1' },
   shippingLines: { nodes: [{ title: 'Standard' }] },
-  customAttributes: [{ key: 'pickup_lines_location', value: code }, { key: 'pickup_lines_location_id', value: locGid.split('/').pop() }, { key: 'pickup_lines_counter', value: counterName }, { key: 'pickup_lines', value: 'J100AE x 2' }],
+  customAttributes: [{ key: 'pickup_lines_location', value: code }, ...(locGid ? [{ key: 'pickup_lines_location_id', value: locGid.split('/').pop() }] : []), { key: 'pickup_lines_counter', value: counterName }, { key: 'pickup_lines', value: 'J100AE x 2' }],
   lineItems: { nodes: [
     { id: 'gid://shopify/LineItem/1', sku: 'J100AE', name: 'Schluter JOLLY 10 mm', quantity: 2, currentQuantity: 2, unfulfilledQuantity: trimFo === 'CLOSED' ? 0 : 2, requiresShipping: false,
       customAttributes: [{ key: 'Pick up at', value: counterName }, { key: '_pickup_location', value: code }, { key: '_variant_id', value: '1' }], variant: null },
@@ -62,7 +63,7 @@ const raw = (foStatus = 'OPEN', foLoc = 'gid://shopify/Location/66861301927', fu
   customer: { firstName: 'Pat', lastName: 'Example', email: 'pat.example@example.com' },
   shippingAddress: { firstName: 'Pat', lastName: 'Example', city: 'Toronto', provinceCode: 'ON', zip: 'M5V 1A1' },
   shippingLines: { nodes: [{ title: `Pickup at ${counterName}` }] },
-  customAttributes: [{ key: 'pickup_location', value: code }, { key: 'pickup_location_id', value: locGid.split('/').pop() }, { key: 'pickup_counter', value: counterName }],
+  customAttributes: [{ key: 'pickup_location', value: code }, ...(locGid ? [{ key: 'pickup_location_id', value: locGid.split('/').pop() }] : []), { key: 'pickup_counter', value: counterName }],
   lineItems: { nodes: [
     { id: 'gid://shopify/LineItem/1', sku: 'J100AE', name: 'Schluter JOLLY 10 mm', quantity: 2, currentQuantity: 2, unfulfilledQuantity: 2, variant: { product: { productType: 'Schluter Profile', metafield: { value: 'only' } } } },
     { id: 'gid://shopify/LineItem/2', sku: '1462500021', name: 'MAPEI ECO 185 5 gal', quantity: 1, currentQuantity: 1, unfulfilledQuantity: 1, variant: { product: { productType: 'Adhesive', metafield: { value: 'ok' } } } },

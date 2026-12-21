@@ -13,7 +13,8 @@
       "code is the prosol-location-map.json code (the key for POs and per-branch stock) whenever the branch is in the map, so code equals map_code. Where the public list uses another code it is kept as display_code (Calgary South: code WCAS, public CALS). lib/branch-pickup.js and --preview resolve any of the three.",
       "rate_title is customer-facing: 'Pickup at our <label> trade counter' (Coast: 'Pickup at our Sechelt warehouse' / 'Pickup at our Powell River showroom'). It starts with 'Pickup' (the run-orders local-fulfillment marker), never names the distributor, has no en/em dash, and must match exactly between the Prosol profile and the pickup-only profile (checkout keeps only rate names common to every profile in the cart).",
       "map_corrections lists where prosol-location-map.json disagrees with the public list. ref \"F2\" = already found in prosol-network.md. The map itself is not changed here (build plan N5, a run-orders deploy).",
-      "Hours are Prosol's published walk-in hours, not a promise of pickup hours; check holidays (prosol-network.md F11)."
+      "Hours are Prosol's published walk-in hours, not a promise of pickup hours; check holidays (prosol-network.md F11).",
+      "pickup_checkout_only (2026-12-21): the branch is a counter for the cart's Free pickup button (yf-pickup draft orders, run-orders lib/pickup-checkout.js) and nothing else. It is never a Shopify location: scripts/trade/native-counters.js and lib/trade-pickup-rates.js enabledCodes skip it, so no native pickup and no \"Pickup at our ...\" shipping rate is ever made for it. Its stock reaches the picker through the Prosol feed (scripts/trade/pickup-stock-feed.js)."
     ],
     "rate_title_format": "Pickup: <pickup_label> trade counter (ready in 2-4 business days)",
     "counts": {
@@ -34,7 +35,7 @@
         "NB": 1,
         "NS": 1
       },
-      "enabled": 0,
+      "enabled": 44,
       "pilot": [
         "WCAS"
       ],
@@ -46,7 +47,37 @@
         "STCA",
         "SUDB",
         "BROS"
-      ]
+      ],
+      "pickup_checkout_only": [
+        "ABBY",
+        "COQL",
+        "KAML",
+        "LANG",
+        "NANA",
+        "PRIN",
+        "RICH",
+        "SURR",
+        "VERN",
+        "CALN",
+        "EDMS",
+        "GRPR",
+        "LETH",
+        "REDD",
+        "BARR",
+        "CAMB",
+        "HAMI",
+        "KING",
+        "KITC",
+        "STCA",
+        "SUDB",
+        "DOWN",
+        "WIND",
+        "BROS",
+        "CHIC"
+      ],
+      "left_out_2026_12_21": {
+        "KELN": "Gone from Prosol's public location list (2026-12-21) and not one of Prosol's 42 stock locations: no stock to check, so never offered."
+      }
     },
     "provinces_without_branch": [
       "PE",
@@ -126,7 +157,7 @@
       },
       "pickup_label": "Abbotsford",
       "rate_title": "Pickup at our Abbotsford trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869849,
@@ -138,11 +169,13 @@
       },
       "map_corrections": [],
       "notes": [
-        "Map has unit \"#108\", public list has no unit (minor)."
+        "Map has unit \"#108\", public list has no unit (minor).",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our Abbotsford trade counter",
       "description": "30799 Simpson Rd, Abbotsford, BC V2T 6X4. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "BURN",
@@ -210,7 +243,7 @@
       },
       "pickup_label": "Coquitlam",
       "rate_title": "Pickup at our Coquitlam trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1824505,
@@ -222,11 +255,13 @@
       },
       "map_corrections": [],
       "notes": [
-        "Shopify \"Vancouver Warehouse\" mirrors this branch but has postal V3K 7A1 (wrong). Not used for pickup (placeholder stock)."
+        "Shopify \"Vancouver Warehouse\" mirrors this branch but has postal V3K 7A1 (wrong). Not used for pickup (placeholder stock).",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our Coquitlam trade counter",
       "description": "1450 Brigantine Dr, Coquitlam, BC V3K 7C1. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "KAML",
@@ -252,7 +287,7 @@
       },
       "pickup_label": "Kamloops",
       "rate_title": "Pickup at our Kamloops trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869856,
@@ -263,10 +298,13 @@
         "units": 977
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Kamloops trade counter",
       "description": "1370 Dalhousie Dr, Kamloops, BC V2C 5P7. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "KELO",
@@ -380,7 +418,7 @@
       },
       "pickup_label": "Langley",
       "rate_title": "Pickup at our Langley trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869859,
@@ -391,10 +429,13 @@
         "units": 821
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Langley trade counter",
       "description": "20555 Langley Bypass #5, Langley, BC V3A 5E8. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "NANA",
@@ -420,7 +461,7 @@
       },
       "pickup_label": "Nanaimo",
       "rate_title": "Pickup at our Nanaimo trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869860,
@@ -431,10 +472,13 @@
         "units": 1711
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Nanaimo trade counter",
       "description": "2512 Kenworth Rd, Nanaimo, BC V9T 3Y4. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "PRIN",
@@ -460,7 +504,7 @@
       },
       "pickup_label": "Prince George",
       "rate_title": "Pickup at our Prince George trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869861,
@@ -471,10 +515,13 @@
         "units": 787
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Prince George trade counter",
       "description": "1967 Ogilvie St S, Prince George, BC V2N 1X2. Mon to Fri 7:30 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "RICH",
@@ -500,7 +547,7 @@
       },
       "pickup_label": "Richmond",
       "rate_title": "Pickup at our Richmond trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869865,
@@ -511,10 +558,13 @@
         "units": 863
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Richmond trade counter",
       "description": "12231 Bridgeport Road, Unit 140, Richmond, BC V6V 1J4. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "SURR",
@@ -540,7 +590,7 @@
       },
       "pickup_label": "Surrey",
       "rate_title": "Pickup at our Surrey trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869869,
@@ -551,10 +601,13 @@
         "units": 1053
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Surrey trade counter",
       "description": "13375 76 Ave, Surrey, BC V3W 6J3. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "VERN",
@@ -580,7 +633,7 @@
       },
       "pickup_label": "Vernon",
       "rate_title": "Pickup at our Vernon trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869874,
@@ -591,10 +644,13 @@
         "units": 532
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Vernon trade counter",
       "description": "5000 Silver Star Rd, Vernon, BC V1B 0A9. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "VICT",
@@ -662,7 +718,7 @@
       },
       "pickup_label": "Calgary North",
       "rate_title": "Pickup at our Calgary North trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869850,
@@ -673,10 +729,13 @@
         "units": 1040
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Calgary North trade counter",
       "description": "3101 16 St NE, Calgary, AB T2E 7K8. Mon to Fri 7 am to 4:30 pm, Sat 8 am to 10 am. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "WCAS",
@@ -790,7 +849,7 @@
       },
       "pickup_label": "Edmonton South",
       "rate_title": "Pickup at our Edmonton South trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869854,
@@ -801,15 +860,18 @@
         "units": 2271
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Edmonton South trade counter",
       "description": "9779 45th Ave NW, Edmonton, AB T6E 5V8. Mon to Fri 7:30 am to 4:30 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "GRPR",
-      "map_code": null,
-      "map_key": null,
+      "map_code": "GRPR",
+      "map_key": "10058",
       "name": "Grande Prairie",
       "city": "Grande Prairie",
       "province": "AB",
@@ -830,25 +892,26 @@
       },
       "pickup_label": "Grande Prairie",
       "rate_title": "Pickup at our Grande Prairie trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
-      "in_location_map": false,
+      "in_location_map": true,
       "shipstation_warehouse_id": null,
       "shopify_mirror_location": null,
       "schluter_stock_2026_09_28": null,
       "map_corrections": [],
       "notes": [
-        "New branch, not in prosol-location-map.json (first on Prosol's public list 2026-06-08). Needs build plan N5 before any PO or pickup booking.",
-        "Storefront stock location is 10057 or 10058 (first seen 2026-06-09); which is which is UNVERIFIED."
+        "Prosol stock location 10058 confirmed 2026-12-21 from Prosol's own /api/storefront/inventory_locations (id 10058, vendor_location_code GRPR). Its prosol-location-map.json row stays active:false (no ShipStation warehouse), so it is never a shipping origin; counter pickup needs only the PO email and the stock key.",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our Grande Prairie trade counter",
       "description": "11041 96 Avenue, Grande Prairie, AB T8V 5W1. Mon to Fri 8 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "LETH",
-      "map_code": null,
-      "map_key": null,
+      "map_code": "LETH",
+      "map_key": "10057",
       "name": "Lethbridge",
       "city": "Lethbridge",
       "province": "AB",
@@ -869,20 +932,21 @@
       },
       "pickup_label": "Lethbridge",
       "rate_title": "Pickup at our Lethbridge trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
-      "in_location_map": false,
+      "in_location_map": true,
       "shipstation_warehouse_id": null,
       "shopify_mirror_location": null,
       "schluter_stock_2026_09_28": null,
       "map_corrections": [],
       "notes": [
-        "New branch, not in prosol-location-map.json (first on Prosol's public list 2026-06-08). Needs build plan N5 before any PO or pickup booking.",
-        "Storefront stock location is 10057 or 10058 (first seen 2026-06-09); which is which is UNVERIFIED."
+        "Prosol stock location 10057 confirmed 2026-12-21 from Prosol's own /api/storefront/inventory_locations (id 10057, vendor_location_code LETH). Its prosol-location-map.json row stays active:false (no ShipStation warehouse), so it is never a shipping origin; counter pickup needs only the PO email and the stock key.",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our Lethbridge trade counter",
       "description": "239 12 St N, Lethbridge, AB T1H 2G3. Mon to Fri 7:30 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "REDD",
@@ -908,7 +972,7 @@
       },
       "pickup_label": "Red Deer",
       "rate_title": "Pickup at our Red Deer trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869863,
@@ -919,10 +983,13 @@
         "units": 769
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Red Deer trade counter",
       "description": "7619 Gaetz Ave W 4 & 5, Red Deer, AB T4P 1M6. Mon to Fri 7:30 am to 4:30 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "REGI",
@@ -1074,7 +1141,7 @@
       },
       "pickup_label": "Barrie",
       "rate_title": "Pickup at our Barrie trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869873,
@@ -1085,10 +1152,13 @@
         "units": 896
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Barrie trade counter",
       "description": "230 Bayview Dr #9, Barrie, ON L4N 4Y8. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "CAMB",
@@ -1114,7 +1184,7 @@
       },
       "pickup_label": "Cambridge",
       "rate_title": "Pickup at our Cambridge trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1793463,
@@ -1125,10 +1195,13 @@
         "units": 1216
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Cambridge trade counter",
       "description": "1731 Bishop St. North, Cambridge, ON N1T 1N5. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "HAMI",
@@ -1154,7 +1227,7 @@
       },
       "pickup_label": "Hamilton",
       "rate_title": "Pickup at our Hamilton trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869855,
@@ -1165,10 +1238,13 @@
         "units": 1303
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Hamilton trade counter",
       "description": "47 Ditton Dr, Hamilton, ON L8W 2E5. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "KING",
@@ -1194,7 +1270,7 @@
       },
       "pickup_label": "Kingston",
       "rate_title": "Pickup at our Kingston trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1504076,
@@ -1205,10 +1281,13 @@
         "units": 1236
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Kingston trade counter",
       "description": "1663 Venture Drive, Unit 1D, Kingston, ON K7P 0E9. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "KITC",
@@ -1234,7 +1313,7 @@
       },
       "pickup_label": "Kitchener",
       "rate_title": "Pickup at our Kitchener trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869858,
@@ -1265,10 +1344,13 @@
           "ref": "F2"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Kitchener trade counter",
       "description": "500 Bingemans Centre Drive, Unit #10, Kitchener, ON N2B 3X9. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "LOND",
@@ -1485,7 +1567,7 @@
       },
       "pickup_label": "St. Catharines",
       "rate_title": "Pickup at our St. Catharines trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869868,
@@ -1504,11 +1586,13 @@
         }
       ],
       "notes": [
-        "Map unit \"# 54\", public list \"# 52-54\" (minor)."
+        "Map unit \"# 54\", public list \"# 52-54\" (minor).",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our St. Catharines trade counter",
       "description": "113 Cushman Rd Unit # 52-54, St. Catharines, ON L2M 6S9. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "SUDB",
@@ -1534,7 +1618,7 @@
       },
       "pickup_label": "Sudbury",
       "rate_title": "Pickup at our Sudbury trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1786140,
@@ -1552,10 +1636,13 @@
           "ref": "F2"
         }
       ],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Sudbury trade counter",
       "description": "922 Cambrian Heights Dr, Sudbury, ON P3C 5M6. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "DOWN",
@@ -1581,7 +1668,7 @@
       },
       "pickup_label": "Toronto Downsview",
       "rate_title": "Pickup at our Toronto Downsview trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869852,
@@ -1592,10 +1679,13 @@
         "units": 655
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Toronto Downsview trade counter",
       "description": "255 Steeprock Drive, Toronto, ON M3J 2X1. Mon to Fri 7 am to 5 pm, Sat 7 am to 11 am. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "WCON",
@@ -1663,7 +1753,7 @@
       },
       "pickup_label": "Windsor",
       "rate_title": "Pickup at our Windsor trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869871,
@@ -1674,10 +1764,13 @@
         "units": 615
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Windsor trade counter",
       "description": "4445 County Rd 42, Windsor, ON N9A 6J3. Mon to Fri 7 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "BROS",
@@ -1703,7 +1796,7 @@
       },
       "pickup_label": "Brossard",
       "rate_title": "Pickup at our Brossard trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869872,
@@ -1722,11 +1815,13 @@
         }
       ],
       "notes": [
-        "Postal code differs from the map and is not in F2; check before any Canada Post booking."
+        "Postal code differs from the map and is not in F2; check before any Canada Post booking.",
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
       ],
       "customer_name": "our Brossard trade counter",
       "description": "2850 Boul Matte, Brossard, QC J4Y 2P4. Mon to Fri 6:30 am to 5 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "WGRF",
@@ -1839,7 +1934,7 @@
       },
       "pickup_label": "Saguenay",
       "rate_title": "Pickup at our Saguenay trade counter",
-      "enabled": false,
+      "enabled": true,
       "pilot": false,
       "in_location_map": true,
       "shipstation_warehouse_id": 1869851,
@@ -1850,10 +1945,13 @@
         "units": 1013
       },
       "map_corrections": [],
-      "notes": [],
+      "notes": [
+        "Counter pickup through the cart's Free pickup button only (pickup_checkout_only, Mac 2026-12-21: our account can pick up at every Prosol branch). Not a Shopify location, no native pickup, no shipping rate; stock comes from the Prosol feed the counter stock sync publishes to yf-pickup. Hours re-checked against Prosol's public location list 2026-12-21: same."
+      ],
       "customer_name": "our Saguenay trade counter",
       "description": "1041 Rupert St., Chicoutimi, QC G7K 0A2. Mon to Fri 7 am to 4 pm. Usually ready in 2 to 4 business days. We email you when it's ready. Bring your order number and photo ID.",
-      "tier": 2
+      "tier": 2,
+      "pickup_checkout_only": true
     },
     {
       "code": "MONC",

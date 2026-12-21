@@ -3009,6 +3009,19 @@ async function runCounterStock(source) {
     audit.log({ action: 'counter-stock-sync', source, mode: s.mode, products: s.products, skus: s.skus, lookups: s.lookups, aborted: s.aborted, plan: s.plan, done: s.done, writeErrors: s.writeErrors, runtimeSec: s.runtimeSec, snapshot: r.snapshotPath });
     if (s.aborted) { console.error(`[counter-stock ${source}] ${s.aborted}`); if (apply) await counterStockAlert('Counter stock sync skipped: Prosol lookups failing', s.aborted); }
     else if (apply && s.writeErrors) await counterStockAlert(`Counter stock sync: ${s.writeErrors} Shopify write errors`, `Run ${source}: ${s.writeErrors} write errors. Snapshot ${r.snapshotPath}.`);
+    // The cart's Free pickup counters that are not Shopify locations read this run's Prosol numbers from the yf-pickup
+    // endpoint (lib/pickup-stock-feed.js). Off until PICKUP_FEED_URL is set. A failed send leaves the last feed there,
+    // and the endpoint closes those counters once it is stale, so Mac hears about it (once a day, like the sync).
+    if (!s.aborted && process.env.PICKUP_FEED_URL) {
+      try {
+        const f = await require('./lib/pickup-stock-feed').publishSnapshot(r.snapshotPath);
+        audit.log({ action: 'pickup-stock-feed', source, generatedAt: f.generatedAt, validUntil: f.validUntil, stats: f.stats, stored: f.stored });
+      } catch (err) {
+        console.error(`[pickup-stock-feed ${source}] failed:`, err.message);
+        audit.log({ action: 'pickup-stock-feed', source, error: err.message.slice(0, 500) });
+        await counterStockAlert('Pickup stock feed not sent', `Run ${source}: ${err.message.slice(0, 300)}. The Free pickup counters that are not Shopify locations keep the last feed until it is 36 h old (longer over a weekend), then show as out of stock. Resend: node scripts/trade/pickup-stock-feed.js`);
+      }
+    }
   } catch (err) {
     console.error(`[counter-stock ${source}] failed:`, err.message);
     audit.log({ action: 'counter-stock-sync', source, error: err.message });
