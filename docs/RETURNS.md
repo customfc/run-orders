@@ -72,6 +72,11 @@ with a report row, nothing shipped, or a request older than the window are skipp
   refund shows (posting lags about a day) it closes: Salesforce/Automayt step, stage done, and Mac's run email says
   "closed: your $X Seller Central refund shows in Amazon" (flagged if X is not the expected net). Delivered and still
   not refunded after 2 days (`RETURNS_DEDUCT_NUDGE_DAYS`): Mac gets the held line once more.
+- **Buyer-paid return postage** (Mac 2026-12-21): a buyer who ships the return themselves (ignored or never got our
+  label, e.g. opted out of seller messages) gets their postage refunded up to $27 per order, Amazon's cap on
+  return-shipping refunds. Unreadable receipt = refund the $27. issue-refund refuses a dollar-only refund on an
+  already-refunded order, so it is done in Seller Central (Refund Order, return shipping). The label email and the
+  inbox drafter both state the $27 limit.
 - **Mac** gets one email per run, only when something was done, needs him, or failed.
 
 ## Salesforce
