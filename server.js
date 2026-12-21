@@ -647,9 +647,9 @@ app.get('/branch-replies/send', (req, res) => {
 ${e.lastSendError ? `<p><strong>Last send failed:</strong> ${x(e.lastSendError)}</p>` : ''}
 <form method="post" action="/branch-replies/send">
 <input type="hidden" name="k" value="${x(k)}"><input type="hidden" name="t" value="${x(t)}">
-<p>To Kaitlyn (${x(process.env.KAITLYN_EMAIL || 'klazzarotto@prosol.ca')}) only, CC you, in this thread:</p>
+<p>To Prosol (${x(require('./lib/prosol-desk').to())}) only, CC you, in this thread:</p>
 <textarea name="text" rows="12" style="width:100%;font:15px/1.4 -apple-system,system-ui,sans-serif">${x(e.draft || '')}</textarea>
-<p><button type="submit">Send to Kaitlyn</button></p></form>`));
+<p><button type="submit">Send to Prosol</button></p></form>`));
 });
 app.post('/branch-replies/send', express.urlencoded({ extended: false }), async (req, res) => {
   const br = require('./lib/branch-replies');
@@ -659,7 +659,7 @@ app.post('/branch-replies/send', express.urlencoded({ extended: false }), async 
   if (!text) return res.status(400).send(skuApprovePage('Empty', () => '<h2>The reply is empty.</h2>'));
   try {
     await runBranchRepliesCli([`--send=${k}`, `--text-b64=${Buffer.from(text, 'utf8').toString('base64')}`]);
-    res.send(skuApprovePage('Sent', (x) => `<h2>Sent to Kaitlyn.</h2><pre>${x(text)}</pre>`));
+    res.send(skuApprovePage('Sent', (x) => `<h2>Sent to Prosol.</h2><pre>${x(text)}</pre>`));
   } catch (err) {
     res.locals.tapError = err.message;
     res.status(500).send(skuApprovePage('Failed', (x) => `<h2>Send failed</h2><pre>${x(err.message)}</pre>`));

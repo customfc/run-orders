@@ -253,9 +253,9 @@ Auth: `API-Key: $SHIPSTATION_V2_API_KEY`
 
 ---
 
-## STEP 10 — Email Kaitlyn
+## STEP 10 — Email Prosol (cfc@prosol.ca)
 
-**To:** KLazzarotto@prosol.ca
+**To:** cfc@prosol.ca (Prosol shared order inbox since 2026-12-21; greet "Hi," not a name)
 **CC:** mac@customfc.ca
 **From:** `YourFloors Support <hello@yourfloors.ca>` (sign-off is `Mac`, first name only — never the surname)
 **Subject:** `Order - {Warehouse}` (e.g. "Order - Saint-Laurent")
@@ -318,7 +318,7 @@ For residential returns: customer must go to ups.com or call 1-800-742-5877 (UPS
 | ShipStation V2 API Key | `$SHIPSTATION_V2_API_KEY` |
 | Prosol login | `$PROSOL_EMAIL` / `$PROSOL_PASSWORD` |
 | Salesforce session | Re-login each run (SOAP, expires 2h) |
-| Kaitlyn email | KLazzarotto@prosol.ca |
+| Prosol order inbox | cfc@prosol.ca (shared; Kaitlyn + colleagues) |
 | Purolator service code | `purolator_ground ` (trailing space — required) |
 | Amazon catch-all SO | SO-023144 (`a10OJ00000Av9teYAB`) |
 

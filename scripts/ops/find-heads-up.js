@@ -18,7 +18,7 @@ if (!/^\d{3}-\d{7}-\d{7}$/.test(order || '')) { console.error('usage: find-heads
 const YF = process.env.YF_CS_DIR || '/Users/fred/yourfloors-cs';
 require(path.join(YF, 'lib', 'env.js'));
 const graph = require(path.join(YF, 'lib', 'graph-mail.js'));
-const KAITLYN = (process.env.KAITLYN_EMAIL || 'klazzarotto@prosol.ca').toLowerCase();
+const KAITLYN = require('../../lib/prosol-desk').to().toLowerCase();
 
 (async () => {
   const q = `/me/mailFolders/sentitems/messages?$search=${encodeURIComponent(`"${order}"`)}&$select=subject,sentDateTime,internetMessageId,toRecipients&$top=25`;

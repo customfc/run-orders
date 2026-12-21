@@ -53,7 +53,7 @@ const PRESETS = {
     companyName: 'Prosol Inc.',
     contactName: 'Kaitlyn Lazzarotto',
     phone: '403-253-4642',
-    email: 'klazzarotto@prosol.ca',
+    email: 'cfc@prosol.ca',
     address1: '5760 9 St SE Unit 105',
     city: 'Calgary',
     stateProvince: 'AB',

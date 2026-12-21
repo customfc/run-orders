@@ -58,7 +58,7 @@ async function poFor(orderName) {
   if (!poNumber) poNumber = 'PO-(made on --send)';
   const email = bp.buildPickupEmail({ order: { name: orderName, customer: { firstName: order.firstName, lastName: order.lastName } }, branch: { code: b.code, city: b.pickup_label }, lines, poNumber });
   const body = `This replaces our earlier email for order ${orderName}: it adds our PO number and your item code.\n\n${email.body}`;
-  const to = process.env.KAITLYN_EMAIL || 'klazzarotto@prosol.ca';
+  const to = require('../../lib/prosol-desk').to();
   const cc = [b.email, process.env.MAC_CC_EMAIL || 'mac@customfc.ca'].filter(Boolean).join(', ');
   console.log(`To: ${to}\nCc: ${cc}\nSubject: ${email.subject}\n\n${body}\n\n(stock: ${stock.status})`);
   if (!send) return console.log('\nDry run. Add --send to send it.');

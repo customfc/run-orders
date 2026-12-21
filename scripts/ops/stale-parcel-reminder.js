@@ -21,7 +21,7 @@ const { runReminderSweep, buildBranchEmail, TRIGGER_BIZ_DAYS, ESCALATE_BIZ_DAYS 
   if (preview) {
     for (const g of r.byBranch) {
       const { subject, text } = buildBranchEmail(g);
-      console.log(`\n${'─'.repeat(72)}\nTO: klazzarotto@prosol.ca   CC: ${g.email || '(no branch desk)'}, mac@customfc.ca`);
+      console.log(`\n${'─'.repeat(72)}\nTO: cfc@prosol.ca   CC: ${g.email || '(no branch desk)'}, mac@customfc.ca`);
       console.log(`SUBJECT: ${subject}\n\n${text}`);
     }
   }
