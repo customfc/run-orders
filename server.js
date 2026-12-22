@@ -2966,6 +2966,32 @@ const BC_TZ = { timezone: 'America/Vancouver' };
 schedule('*/15 7-17 * * 1-5', runBranchReplies, BC_TZ);
 schedule('0 18 * * 1-5', runBranchReplies, BC_TZ);
 
+// FBA vendor replies (lib/vendor-replies.js): Prosol and Treeco answers to our FBA restock PO emails, which nothing read
+// from Apr 23 to Dec 22 2026. Weekdays 07:00-18:00 BC, offset from branch-replies: read hello@ vendor mail outside the
+// "Order - <Branch>" threads (or naming an open FBA PO); Opus decides action or not; action = a Telegram ATTN to Mac,
+// and box sizes are staged as a fba-inbound-build.js spec. Never emails a vendor or touches Amazon.
+// VENDOR_REPLIES_OFF=1 stops it. Failures email Mac once a day.
+let vendorRepliesBusy = false;
+let vendorRepliesFailMailed = null;
+async function runVendorReplies() {
+  if (vendorRepliesBusy || process.env.VENDOR_REPLIES_OFF === '1') return;
+  vendorRepliesBusy = true;
+  try {
+    await new Promise((resolve, reject) => require('child_process').execFile(process.execPath, [path.join(__dirname, 'scripts', 'ops', 'vendor-replies.js')],
+      { cwd: __dirname, timeout: 10 * 60 * 1000, maxBuffer: 8e6 }, (err, stdout, stderr) => (err ? reject(new Error((stderr || err.message).slice(-600))) : resolve(stdout))));
+  } catch (err) {
+    console.error('[vendor-replies] failed:', err.message);
+    audit.log({ action: 'vendor-replies-failed', error: String(err.message).slice(0, 500) });
+    const day = new Date().toISOString().slice(0, 10);
+    if (vendorRepliesFailMailed !== day) {
+      vendorRepliesFailMailed = day;
+      require('./lib/emailer').sendEmail({ to: process.env.MAC_CC_EMAIL || 'mac@customfc.ca', subject: 'FBA vendor replies reader is failing', text: `The FBA vendor-reply pass failed: ${err.message}\n\nProsol and Treeco replies to FBA PO emails (box sizes, shortages, questions) are not being read until this is fixed. Check hello@ by hand meanwhile. It retries every 15 minutes; this email goes out once a day.` }).catch(() => {});
+    }
+  } finally { vendorRepliesBusy = false; }
+}
+schedule('7,22,37,52 7-17 * * 1-5', runVendorReplies, BC_TZ);
+schedule('7 18 * * 1-5', runVendorReplies, BC_TZ);
+
 // Amazon unshipped check (lib/amazon-unshipped.js): 08:30 BC every day, Amazon's own Unshipped MFN list against
 // ShipStation. A live label Amazon never took gets its tracking sent with confirmShipment; anything past or due ship-by
 // with no label goes to Mac with why. Mac 2026-11-01, after two delivered Aqua Mix orders sat "unshipped" for 11 days.

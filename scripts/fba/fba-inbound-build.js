@@ -247,12 +247,10 @@ async function groupItems(planId, packingOptionId, packingGroupId) {
 
   const plan = await inbound.getInboundPlan(planId);
   const shipmentIds = (plan.shipments || []).map((s) => s.shipmentId);
-  const pad = (n) => String(n).padStart(2, '0');
-  const iso = (off) => { const x = new Date(); x.setUTCDate(x.getUTCDate() + off); return `${x.getUTCFullYear()}-${pad(x.getUTCMonth() + 1)}-${pad(x.getUTCDate())}T00:00:00Z`; };
   const configs = shipmentIds.map((shipmentId) => ({
     shipmentId,
     contactInformation: { name: 'Mac Roy', phoneNumber: src.phoneNumber, email: 'mac@customfc.ca' },
-    readyToShipWindow: { start: iso(Number(spec.readyInDays ?? 3)) },
+    readyToShipWindow: { start: plans.readyToShipStart(Number(spec.readyInDays ?? 3)) },
     pallets: [],
     boxes: spec.boxes.map(transportBox),
   }));
