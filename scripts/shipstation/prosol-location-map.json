@@ -809,7 +809,9 @@
     "id": "torlys_ont",
     "active": true,
     "is_main_hub": false,
-    "contact_email": [],
+    "contact_email": [
+      "CustomerService@torlys.com"
+    ],
     "contact_phone": [
       "+19056962401"
     ],
@@ -822,13 +824,25 @@
     "postal_code": "L5S1Y6",
     "shipstation_warehouse_id": 1521293,
     "non_prosol": true,
-    "vendor": "TORLYS"
+    "vendor": "TORLYS",
+    "drop_ship": true,
+    "vendor_name": "Torlys",
+    "ship_provinces": [
+      "ON",
+      "QC",
+      "NB",
+      "NS",
+      "PE",
+      "NL"
+    ]
   },
   "torlys_cal": {
     "id": "torlys_cal",
     "active": true,
     "is_main_hub": false,
-    "contact_email": [],
+    "contact_email": [
+      "CustomerService@torlys.com"
+    ],
     "contact_phone": [
       "+14038755863"
     ],
@@ -841,7 +855,18 @@
     "postal_code": "T3J0R2",
     "shipstation_warehouse_id": 1493581,
     "non_prosol": true,
-    "vendor": "TORLYS"
+    "vendor": "TORLYS",
+    "drop_ship": true,
+    "vendor_name": "Torlys",
+    "ship_provinces": [
+      "BC",
+      "AB",
+      "SK",
+      "MB",
+      "YT",
+      "NT",
+      "NU"
+    ]
   },
   "treeco_edm": {
     "id": "treeco_edm",

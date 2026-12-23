@@ -100,6 +100,28 @@ const SKU_MAPPINGS = SKU_MAP.mappings || {};
 const LOCATION_MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'prosol-location-map.json'), 'utf8'));
 
 const NON_PROSOL_MARKERS = new Set(['NON_PROSOL', 'SKIP']);
+
+/**
+ * The warehouse a NON_PROSOL line ships from. An entry that pins `shipstation_warehouse_id` (Sechelt, Treeco
+ * Delta) ships from there. An entry that only names a drop-ship vendor (`po_vendor`, e.g. torlys) ships from
+ * that vendor's depot for the destination province: the drop-ship depots in prosol-location-map.json list the
+ * provinces they serve in `ship_provinces` (Torlys Calgary = the west, Mississauga = Ontario and east).
+ * Returns { warehouseId } or { error }: no depot, or more than one, for the province is never guessed.
+ */
+function fixedWarehouseFor(mapped, province, locationMap = LOCATION_MAP) {
+  if (mapped && mapped.shipstation_warehouse_id) return { warehouseId: Number(mapped.shipstation_warehouse_id) };
+  const vendor = String((mapped && mapped.po_vendor) || '').trim().toUpperCase();
+  if (!vendor) return { error: 'no deterministic warehouse route' };
+  const depots = Object.values(locationMap).filter((l) => l && typeof l === 'object' && l.active && l.non_prosol === true
+    && l.drop_ship === true && l.shipstation_warehouse_id && String(l.vendor || '').toUpperCase() === vendor);
+  if (!depots.length) return { error: `no drop-ship depot for vendor ${mapped.po_vendor} in prosol-location-map.json` };
+  const serving = depots.filter((l) => Array.isArray(l.ship_provinces) && l.ship_provinces.includes(province));
+  if (serving.length === 1) return { warehouseId: Number(serving[0].shipstation_warehouse_id) };
+  return { error: serving.length
+    ? `more than one ${mapped.po_vendor} depot serves ${province || 'this province'} (${serving.map((l) => l.code).join(', ')})`
+    : `no ${mapped.po_vendor} depot serves ${province || 'this province'}` };
+}
+
 // DEPRECATED 2026-06-30: MAIN_HUBS / DEPRIORITIZED_LOCS / REGION_TIER_OVERRIDES /
 // effectiveRegionForOrder no longer drive routing. determineWarehouse now ranks
 // branches by distance to the delivery postal (postalLatLng) and picks the
@@ -658,14 +680,17 @@ function resolveOrderItems(order) {
     }
 
     if (NON_PROSOL_MARKERS.has(mapped.api_sku)) {
-      if (mapped.shipstation_warehouse_id) {
+      const fixed = fixedWarehouseFor(mapped, normalizeProvince(order.shipTo?.state));
+      if (fixed.warehouseId) {
         fixedWarehouseItems.push({
           ...base,
           kind: 'fixed-warehouse',
-          warehouseId: Number(mapped.shipstation_warehouse_id),
+          warehouseId: fixed.warehouseId,
           routeTo: mapped.route_to || null,
           label: mapped.product || item.name || sku,
         });
+      } else if (mapped.po_vendor) {
+        failures.push(`Non-Prosol item has no warehouse route (${fixed.error}): ${mapped.product || item.name || sku}`);
       } else {
         failures.push(`Non-Prosol item has no deterministic warehouse route: ${mapped.product || item.name || sku}`);
       }
@@ -1474,4 +1499,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { runOrders, checkMappingGuard, normalizeProvince, normalizeShipTo, orderSource, isShopifyOrder, buildSuggestQuery, suggestProsolCandidates, renderSuggestLines, liveAddMapping, liveSetMapping, resolveMappedEntry, resolveOrderItems, requiredQtyBySku, scoreWarehouseAgainstOrder, determineWarehouse, summarizeCoverage, bestCommonService, chooseNonCpCarrier };
+module.exports = { runOrders, checkMappingGuard, normalizeProvince, normalizeShipTo, orderSource, isShopifyOrder, buildSuggestQuery, suggestProsolCandidates, renderSuggestLines, liveAddMapping, liveSetMapping, resolveMappedEntry, resolveOrderItems, fixedWarehouseFor, requiredQtyBySku, scoreWarehouseAgainstOrder, determineWarehouse, summarizeCoverage, bestCommonService, chooseNonCpCarrier };

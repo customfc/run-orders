@@ -11,6 +11,8 @@ const {
   scoreWarehouseAgainstOrder,
   determineWarehouse,
   summarizeCoverage,
+  fixedWarehouseFor,
+  resolveOrderItems,
 } = require('./run-orders');
 
 test('requiredQtyBySku: single SKU carries full order qty', () => {
@@ -182,4 +184,50 @@ test('determineWarehouse: pick-notes exclude_locations keeps C010861 off Concord
   const other = determineWarehouse({ ...order, resolvedItems: [{ apiSku: 'DITRA-XL/175', qty: 1 }] },
     { 'DITRA-XL/175': { locationStock: { '10001': { available: true, quantity: 15 }, '10035': { available: true, quantity: 3 } } } });
   assert.ok(other && other.prosolLocId === 10001);
+});
+
+// ── Drop-ship vendor depots (Treeco pin, Torlys by province) ─────────────────
+
+const TORLYS_CALGARY = 1493581;
+const TORLYS_MISSISSAUGA = 1521293;
+const TORLYS_ENTRY = { api_sku: 'NON_PROSOL', route_to: 'TORLYS', po_vendor: 'torlys', vendor_item_id: 'WAU6001-75', product: "TORLYS Bulldog Tape 75'" };
+
+test('fixedWarehouseFor: a Torlys line ships from Calgary to the west and Mississauga to Ontario and east', () => {
+  for (const p of ['BC', 'AB', 'SK', 'MB', 'YT', 'NT', 'NU']) assert.deepEqual(fixedWarehouseFor(TORLYS_ENTRY, p), { warehouseId: TORLYS_CALGARY }, p);
+  for (const p of ['ON', 'QC', 'NB', 'NS', 'PE', 'NL']) assert.deepEqual(fixedWarehouseFor(TORLYS_ENTRY, p), { warehouseId: TORLYS_MISSISSAUGA }, p);
+});
+
+test('fixedWarehouseFor: a pinned warehouse wins (Treeco Delta, Sechelt), and nothing is guessed', () => {
+  assert.deepEqual(fixedWarehouseFor({ api_sku: 'NON_PROSOL', po_vendor: 'treeco', shipstation_warehouse_id: 1639877 }, 'ON'), { warehouseId: 1639877 });
+  assert.deepEqual(fixedWarehouseFor({ api_sku: 'NON_PROSOL', route_to: 'CFC_SECHELT', shipstation_warehouse_id: 147654 }, 'BC'), { warehouseId: 147654 });
+  // Own stock with no pin is still "no deterministic route", as before.
+  assert.match(fixedWarehouseFor({ api_sku: 'NON_PROSOL', route_to: 'CFC_SECHELT' }, 'BC').error, /no deterministic warehouse route/);
+  // A vendor with no drop-ship depot in the map, and a province no depot serves, are refused, not routed.
+  assert.match(fixedWarehouseFor({ api_sku: 'NON_PROSOL', po_vendor: 'biyork' }, 'ON').error, /no drop-ship depot for vendor biyork/);
+  assert.match(fixedWarehouseFor(TORLYS_ENTRY, null).error, /no torlys depot serves/);
+  const twoDepots = { a: { active: true, non_prosol: true, drop_ship: true, vendor: 'TORLYS', code: 'A', shipstation_warehouse_id: 1, ship_provinces: ['BC'] }, b: { active: true, non_prosol: true, drop_ship: true, vendor: 'TORLYS', code: 'B', shipstation_warehouse_id: 2, ship_provinces: ['BC'] } };
+  assert.match(fixedWarehouseFor(TORLYS_ENTRY, 'BC', twoDepots).error, /more than one torlys depot serves BC \(A, B\)/);
+});
+
+test('staging: every drop-ship sku-map entry without a pinned warehouse has exactly one depot for every province', () => {
+  const mappings = require('./sku-map.json').mappings;
+  const unpinned = Object.entries(mappings).filter(([, e]) => e && typeof e === 'object' && e.api_sku === 'NON_PROSOL' && e.po_vendor && !e.shipstation_warehouse_id);
+  assert.ok(unpinned.some(([k]) => k === '04084'), 'the Torlys Bulldog Tape (#1528) is one of them');
+  for (const [key, entry] of unpinned) {
+    for (const p of ['BC', 'AB', 'SK', 'MB', 'ON', 'QC', 'NB', 'NS', 'PE', 'NL', 'YT', 'NT', 'NU']) {
+      assert.ok(fixedWarehouseFor(entry, p).warehouseId, `${key} to ${p}`);
+    }
+  }
+});
+
+test('staging: order #1528 (2 x Torlys Bulldog Tape to Kitimat BC) is a fixed-warehouse order at Torlys Calgary', () => {
+  const order = (state) => ({ orderNumber: '1528', shipTo: { city: 'Kitimat', state, postalCode: 'V8C 2R4', country: 'CA' }, items: [{ sku: '04084', name: "TORLYS Bulldog Tape 75'", quantity: 2, unitPrice: 64.99 }] });
+  const west = resolveOrderItems(order('BC'));
+  assert.deepEqual(west.failures, []);
+  assert.deepEqual(west.resolved, []);
+  assert.deepEqual(west.fixedWarehouseItems.map((i) => [i.sku, i.qty, i.warehouseId, i.kind]), [['04084', 2, TORLYS_CALGARY, 'fixed-warehouse']]);
+  const east = resolveOrderItems(order('Ontario'));
+  assert.deepEqual(east.fixedWarehouseItems.map((i) => i.warehouseId), [TORLYS_MISSISSAUGA]);
+  const nowhere = resolveOrderItems(order('WA'));
+  assert.match(nowhere.failures.join(' '), /no warehouse route \(no torlys depot serves/);
 });

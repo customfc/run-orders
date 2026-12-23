@@ -91177,19 +91177,27 @@
     },
     "04083": {
       "api_sku": "NON_PROSOL",
-      "prosol_sku": "NON_PROSOL",
+      "route_to": "TORLYS",
       "product": "TORLYS Bulldog - Easy Plank Replacer (ACC-29)",
       "brand": "torlys",
       "vendor_item_id": "WAU6000",
-      "note": "Added 2026-10-20 for order #1424. Special order direct from Torlys (SF acct 0014x00001P1SW4AAN, SF item 04083, cost 109.45). Deliberately no shipstation_warehouse_id: there is no prepaid-label arrangement with Torlys, so staging must reject it to manual review rather than route a label."
+      "unit_cost": 109.45,
+      "unit_cost_source": "Automayt item PRD-004083 vendor cost (Torlys), read 2026-12-23",
+      "verified": true,
+      "note": "Added 2026-10-20 for order #1424 as a hand-placed special order. Drop-ships from Torlys like Treeco since 2026-12-23 (#1528; Mac 2026-12-17 \"just do it the same way u'd do it for prosol, all that changes is the po and the email\"): PO to Torlys, our own label, our courier collects, Torlys only packs. No shipstation_warehouse_id on purpose: staging picks Torlys Calgary or Mississauga by the destination province (ship_provinces in prosol-location-map.json).",
+      "po_vendor": "torlys"
     },
     "04084": {
       "api_sku": "NON_PROSOL",
-      "prosol_sku": "NON_PROSOL",
+      "route_to": "TORLYS",
       "product": "TORLYS Bulldog Tape 75'",
       "brand": "torlys",
       "vendor_item_id": "WAU6001-75",
-      "note": "Added 2026-10-20 for order #1424. Special order direct from Torlys (SF acct 0014x00001P1SW4AAN, SF item 04084, cost 33.83). Same hand-placed route as 04083."
+      "unit_cost": 33.83,
+      "unit_cost_source": "Automayt item PRD-004084 vendor cost (Torlys), read 2026-12-23",
+      "verified": true,
+      "note": "Added 2026-10-20 for order #1424 as a hand-placed special order. Drop-ships from Torlys like Treeco since 2026-12-23 (#1528; Mac 2026-12-17 \"just do it the same way u'd do it for prosol, all that changes is the po and the email\"): PO to Torlys, our own label, our courier collects, Torlys only packs. No shipstation_warehouse_id on purpose: staging picks Torlys Calgary or Mississauga by the destination province (ship_provinces in prosol-location-map.json).",
+      "po_vendor": "torlys"
     },
     "B07N5832BF": {
       "treeco_sku": "WT300618002",
