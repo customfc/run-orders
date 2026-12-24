@@ -55535,14 +55535,18 @@
       "verified": true
     },
     "11657": {
-      "cost_cad": 20.76,
-      "retail_cad": 39.1,
-      "cost_source": "prosol-offers-loc10010",
-      "api_sku": "CPBPG54210N",
-      "prosol_sku": "CPBPG54210N",
-      "product": "Polyblend Plus NS Grout #542 Graystone 10lb",
+      "api_sku": "NON_PROSOL",
+      "prosol_sku": "NON_PROSOL",
+      "product": "Polyblend\u00aePlus Non-Sanded Grout (10lbs) - Greystone",
+      "note": "Repointed to Sechelt 2026-12-24 (Mac yes): Prosol no longer lists CPBPG54210N (#542 Graystone 10lb). Our own stock: Automayt PRD-011657 (CPBPG54210N), Sechelt warehouse + showroom + Powell River. Was CPBPG54210N/CPBPG54210N.",
+      "source": "SECHELT_OR_FBA",
+      "route_to": "CFC_SECHELT",
+      "shipstation_warehouse_id": 147654,
       "verified": true,
-      "note": "Shopify SKU. yourfloors lists as 'Greystone' but Mapei/CBP officially spells it 'Graystone' \u2014 same #542 product. Prosol-verified."
+      "sf_item": "11657",
+      "automayt_item": "PRD-011657",
+      "cost_cad": 20.75,
+      "cost_source": "automayt-real-cost-PRD-011657"
     },
     "11759": {
       "cost_cad": 163.77,
