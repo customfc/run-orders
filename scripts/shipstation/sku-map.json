@@ -13,6 +13,17 @@
     "max_pkg_weight_lb": "Max package weight in lb when combining (used with heat_sheet)"
   },
   "mappings": {
+    "B082QVRS91": {
+      "cost_cad": 79.34,
+      "retail_cad": 139.18,
+      "cost_source": "prosol-offers-loc10010",
+      "api_sku": "SES3D6MGS",
+      "prosol_sku": "SES3D6MGS",
+      "prosol_product_id": 56372,
+      "product": "Schluter - SHELF QUADRILAT CORNER CURVE MATTE BLACK",
+      "verified": true,
+      "note": "Amazon ASIN key added 2026-12-24: listing SES3D6MGS-fbm, title ends \"- SES3D6MGS\" (Matte Black, Curve, Quadrilateral), exact Prosol product 56372 in stock at 37 branches. Same entry as key SES3D6MGS."
+    },
     "B007IC8PKK": {
       "api_sku": "NON_PROSOL",
       "route_to": "TREECO_VAN",
@@ -59902,10 +59913,13 @@
       "cost_cad": 20.76,
       "retail_cad": 39.1,
       "cost_source": "prosol-offers-loc10010",
-      "api_sku": "CPBPG6010N",
-      "prosol_sku": "CPBPG6010N",
+      "api_sku": "HALT_DISCONTINUED_CPBPG6010N",
+      "prosol_sku": "HALT_DISCONTINUED_CPBPG6010N",
       "product": "Polyblend Plus NS Grout #60 Charcoal 10lb",
-      "verified": true
+      "verified": true,
+      "note": "DISCONTINUED. Prosol no longer lists PolyBlend Plus non-sanded in this colour (filter[sku] + search, active or not, checked 2026-12-24); it only carries PolyBlend HP (CPBHPG...), a different product, and Amazon allows no substitutes. Was CPBPG6010N/CPBPG6010N. Amazon FBM listing set to 0.",
+      "source": "DISCONTINUED",
+      "discontinued": "2026-12-24"
     },
     "B097FWPGV6": {
       "cost_cad": 20.76,
@@ -60002,10 +60016,13 @@
       "cost_cad": 20.76,
       "retail_cad": 39.1,
       "cost_source": "prosol-offers-loc10010",
-      "api_sku": "CPBPG38610N",
-      "prosol_sku": "CPBPG38610N",
+      "api_sku": "HALT_DISCONTINUED_CPBPG38610N",
+      "prosol_sku": "HALT_DISCONTINUED_CPBPG38610N",
       "product": "Polyblend Plus NS Grout #386 Oyster Gray 10lb",
-      "verified": true
+      "verified": true,
+      "note": "DISCONTINUED. Prosol no longer lists PolyBlend Plus non-sanded in this colour (filter[sku] + search, active or not, checked 2026-12-24); it only carries PolyBlend HP (CPBHPG...), a different product, and Amazon allows no substitutes. Was CPBPG38610N/CPBPG38610N. Amazon FBM listing set to 0.",
+      "source": "DISCONTINUED",
+      "discontinued": "2026-12-24"
     },
     "B097FF8NCC": {
       "cost_cad": 20.76,
