@@ -83,6 +83,7 @@ Helper modules for the pipeline + server. (See `../CLAUDE.md` for ops rules.) On
 - `resend-email.js` — Resend helper (CFC; `RESEND_API_KEY`).
 - `imap-watcher.js` · `mail-watcher.js` — inbound IMAP polling (no Mail.app scraping).
 - `vendor-reply-parser.js` — parse vendor email replies.
+- `po-email-guard.js` — every Prosol branch and drop-ship vendor email carries our PO number, never "PO: N/A" (Mac 2026-12-28). An Amazon PO waits on Amazon's tax data; the 14:00 ET email tick retries the PO phase first, looks the PO up in Automayt by tracking, and holds what is left (`phases.email.waitingForPo`). `retryWaitingPos` in server.js retries hourly 08:05-17:05 ET and emails the held ones; the 17:05 run alerts Mac.
 - `orphan-email-sweep.js` — sweep un-emailed orphan orders (LIVE via `ORPHAN_SWEEP_LIVE=1`). ShipStation-first since 2026-09-09: labels bought outside the pipeline are discovered and backfilled into `phases.buy.labels` before classification.
 - `telegram.js` — Telegram bot (`/deploy`, `/held`, `/buy`, `/claude`).
 

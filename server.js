@@ -2479,7 +2479,7 @@ app.get('/api/health', (req, res) => {
 const cron = require('node-cron');
 const TZ = { timezone: 'America/Toronto' };
 
-async function runCronPipeline(source, phases, { waitForIdleMs = 0 } = {}) {
+async function runCronPipeline(source, phases, { waitForIdleMs = 0, heldOnly = false } = {}) {
   // A tick that must not be lost (the warehouse email) waits for a running pass
   // to finish instead of skipping the whole day's run.
   const waitUntil = Date.now() + waitForIdleMs;
@@ -2488,7 +2488,7 @@ async function runCronPipeline(source, phases, { waitForIdleMs = 0 } = {}) {
   if (opsState.isPaused()) { console.log(`[cron ${source}] skipped — OPS paused`); return; }
   pipelineActive = true;
   try {
-    await runPipeline({ phases, source: `cron:${source}` });
+    await runPipeline({ phases, source: `cron:${source}`, heldOnly });
   } catch (err) {
     console.error(`[cron ${source}] error:`, err.message);
     telegram.notify('halt', `Cron ${source} crashed`, err.message).catch(() => {});
@@ -2532,7 +2532,26 @@ schedule('0 14 * * *', () => runCronPipeline('14:00-email', ['email'], { waitFor
 // email at 07:15 the next morning rather than at 20:00 the same night.
 
 // Pickup sweep — books one pickup per (warehouse,carrier) for next biz day
-schedule('30 14 * * 1-5', () => runCronPipeline('14:30-pickups', ['pickups']), TZ);
+schedule('30 14 * * 1-5', () => runCronPipeline('14:30-pickups', ['pickups'], { waitForIdleMs: 15 * 60_000 }), TZ);
+
+// PO retry (Mac 2026-12-28: a branch email never says "PO: N/A"). An Amazon PO waits
+// on Amazon's tax data; the passes above only retry it when they staged something new.
+// Does nothing unless a box is waiting. Emails the orders the 14:00 tick held; a prior
+// day's held order goes out with the :15 orphan sweep. The 17:05 run says what is left.
+async function retryWaitingPos({ last = false } = {}) {
+  const poGuard = require('./lib/po-email-guard');
+  const held = () => poGuard.heldForPo(opsState.load());
+  if (!held().length && !poGuard.pendingPoBoxes()) return;
+  await runCronPipeline('po-retry', held().length ? ['pos', 'email'] : ['pos'], { waitForIdleMs: 3 * 60_000, heldOnly: true });
+  if (!last || !held().length) return;
+  const labels = opsState.load().phases.buy.labels || {};
+  const left = held().map((id) => labels[id]?.orderNumber || id);
+  await telegram.notify('attn', `${left.length} order(s) not sent to the branch today: no PO`, `${left.join('\n')}\n\nThey go out with the PO as soon as it exists.`);
+}
+const poRetry = (opts) => retryWaitingPos(opts).catch((e) => console.error('[po-retry]', e.message));
+schedule('5 8-13,15,16 * * *', () => poRetry(), TZ);
+schedule('12,45 14 * * *', () => poRetry(), TZ);
+schedule('5 17 * * *', () => poRetry({ last: true }), TZ);
 
 // Daily digest at 15:00 — pure notification, reads today's ops-state
 schedule('0 15 * * 1-5', async () => {
