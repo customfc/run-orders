@@ -91237,6 +91237,12 @@
       "po_vendor": "torlys"
     },
     "B07N5832BF": {
+      "api_sku": "NON_PROSOL",
+      "prosol_sku": "NON_PROSOL",
+      "route_to": "TREECO_VAN",
+      "shipstation_warehouse_id": 1639877,
+      "po_vendor": "treeco",
+      "vendor_item_id": "WT300618002",
       "treeco_sku": "WT300618002",
       "unit_cost": 128.48,
       "unit_cost_source": "Treeco Amazon program Nov 2026 list",
@@ -91247,7 +91253,7 @@
       "upc": "737025014520",
       "verified": true,
       "source": "treeco-2026-12-03",
-      "note": "FBA only (no FBM route). First buy on the BF Treeco PO 2026-12-03."
+      "note": "Sold FBA only. First buy on the BF Treeco PO 2026-12-03. Codes and Treeco vendor filled in 2026-12-28 to match the other Bona Mega gallons, so FBA sales can be booked (702-1247776-1493849); Automayt item PRD-065582."
     }
   },
   "cable_lookup": {
