@@ -60079,13 +60079,17 @@
       "verified": true
     },
     "B097G218PL": {
-      "cost_cad": 20.76,
-      "retail_cad": 39.1,
-      "cost_source": "prosol-offers-loc10010",
-      "api_sku": "CPBPG33510N",
-      "prosol_sku": "CPBPG33510N",
+      "api_sku": "NON_PROSOL",
+      "prosol_sku": "NON_PROSOL",
       "product": "Polyblend Plus NS Grout #335 Winter Gray 10lb",
-      "verified": true
+      "note": "Mac yes 2026-12-28 (order 702-1195956-1156230): Prosol dropped CPBPG33510N, so what is left is our own Sechelt stock, Automayt PRD-011523. Amazon quantity set to 0 the same day.",
+      "source": "SECHELT_OR_FBA",
+      "route_to": "CFC_SECHELT",
+      "shipstation_warehouse_id": 147654,
+      "verified": true,
+      "sf_item_name": "PRD-011523",
+      "cost_cad": 20.76,
+      "retail_cad": 39.1
     },
     "CPBPG1110N": {
       "cost_cad": 20.76,
