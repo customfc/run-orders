@@ -32,6 +32,11 @@ and the account averaged 69.9 h. This reads Amazon mail only, so supplier traffi
    one). On a card whose action is a refund, "your refund is on its way" is checked the same way. If not, nothing is sent and the page says "Not sent: no refund yet". A Seller Central refund can take a day to
    reach Amazon's records, so the page has a "The refund is done" box that skips the check (`--refund-done` on the
    CLI). Why: 702-4021580-3477824 (2026-10-09) was told "We have issued a full refund" and none existed for 41 h.
+   Answering in Seller Central instead closes the card on the next pass (`lib/seller-central-replies.js`): Amazon
+   emails hello@ a copy of each reply ("Your e-mail to <name>"). The entry becomes `sent` with
+   `sentVia: "seller_central"` and the Send link says so. A message Mac starts from an order page and Amazon's own
+   "refund has been approved" note don't count. A-to-z claims, Amazon customer-service threads and Kerdi-Line holds
+   stay open, since a reply to the buyer doesn't settle them.
 6. A carded message still unanswered after 18 h is listed once more ("still unanswered").
 7. A-to-z notices are carded with the facts and "answer in Seller Central".
 8. An Amazon customer-service message asking us to take a shipped item back (the draft's `return_request`, only
@@ -49,7 +54,7 @@ and the account averaged 69.9 h. This reads Amazon mail only, so supplier traffi
 - `AMAZON_INBOX_AUTOSEND=1`: send "where is my order" answers automatically when every shipment has a carrier scan and
   no item has a cancel request. Off until Mac gives that standing OK.
 - `AMAZON_INBOX_START` (ISO time): ignore messages received before it, so going live doesn't card old threads that were
-  answered in Seller Central (those replies are invisible to hello@).
+  answered in Seller Central.
 - Send links are signed with `RETURNS_APPROVE_SECRET` / `SKU_RESOLVER_SECRET`. `YF_CS_DIR` points at the yourfloors-cs
   checkout whose Graph login reads hello@.
 

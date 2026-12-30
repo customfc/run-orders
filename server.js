@@ -593,7 +593,7 @@ app.get('/amazon-inbox/send', (req, res) => {
   if (!inbox.verifySend(k, t)) return res.status(403).send(skuApprovePage('Link not valid', () => '<h2>This link is not valid.</h2>'));
   const e = inbox.loadState().messages?.[k];
   if (!e) return res.status(404).send(skuApprovePage('Not found', () => '<h2>Message not found.</h2>'));
-  if (e.status === 'sent' || e.status === 'auto_sent') return res.send(skuApprovePage('Already sent', (x) => `<h2>Already sent ${x(e.sentAt || '')}.</h2><pre>${x(e.reply)}</pre>`));
+  if (e.status === 'sent' || e.status === 'auto_sent') return res.send(skuApprovePage('Already sent', (x) => `<h2>${e.sentVia === 'seller_central' ? 'You already answered this in Seller Central,' : 'Already sent'} ${x(e.sentAt || '')}.</h2><pre>${x(e.reply)}</pre>`));
   res.send(skuApprovePage(`Reply ${e.orderId || ''}`, (x) => `
 <h2>Amazon ${x(e.orderId || '')} ${x(e.name || '')}</h2>
 <p><strong>They wrote:</strong> ${x(e.said)}</p>

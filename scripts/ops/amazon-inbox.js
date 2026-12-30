@@ -200,7 +200,7 @@ const io = {
   }
   const live = has('live');
   const out = await inbox.run({ io, live, autosend: process.env.AMAZON_INBOX_AUTOSEND === '1' });
-  if (live) { console.log(JSON.stringify({ queued: out.queued.length, fresh: out.fresh.length, auto: out.auto.length, stale: out.stale.length, skipped: out.skipped.length, errors: out.errors.length })); return; }
+  if (live) { console.log(JSON.stringify({ queued: out.queued.length, fresh: out.fresh.length, auto: out.auto.length, stale: out.stale.length, skipped: out.skipped.length, closed: out.closed.length, errors: out.errors.length })); return; }
   for (const e of out.fresh) {
     console.log(`\n=== ${e.orderId || '-'}  ${e.name || ''}  [${e.category}${e.needsMac ? ', needs Mac' : ''}]  ${e.receivedAt}`);
     console.log(`They wrote: ${e.said.slice(0, 300)}`);
@@ -210,6 +210,7 @@ const io = {
     console.log(`--- draft ---\n${e.reply || '(none)'}`);
   }
   for (const q of out.queued) console.log(`queued for the returns autopilot (Amazon CS return request): ${q.orderId}`);
+  for (const c of out.closed) console.log(`answered in Seller Central, card closes: ${c.orderId} (${c.at})`);
   for (const s of out.skipped) console.log(`skip: ${s.subject.slice(0, 80)} (${s.why})`);
   for (const e of out.errors) console.log(`ERROR: ${e.subject}: ${e.error}`);
   if (!out.fresh.length) console.log('No unanswered Amazon messages.');
