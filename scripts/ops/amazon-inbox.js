@@ -18,6 +18,7 @@ const YF = process.env.YF_CS_DIR || '/Users/fred/yourfloors-cs';
 require(path.join(YF, 'lib', 'env.js')); // Graph client settings; never overrides run-orders' own env
 const graph = require(path.join(YF, 'lib', 'graph-mail.js'));
 const inbox = require('../../lib/amazon-inbox');
+const buyerFiles = require('../../lib/buyer-attachments');
 const sp = require('../../lib/sp-api');
 const ss = require('../../lib/shipstation-v2');
 
@@ -31,13 +32,26 @@ async function graphJson(p) { return (await graph.graphFetch(p)).json(); }
 
 async function listMessages(sinceIso) {
   const out = [];
-  let next = `/me/mailFolders/inbox/messages?$filter=${encodeURIComponent(`receivedDateTime ge ${sinceIso}`)}&$orderby=${encodeURIComponent('receivedDateTime asc')}&$top=100&$select=id,subject,from,receivedDateTime,conversationId,body,bodyPreview,isRead`;
+  let next = `/me/mailFolders/inbox/messages?$filter=${encodeURIComponent(`receivedDateTime ge ${sinceIso}`)}&$orderby=${encodeURIComponent('receivedDateTime asc')}&$top=100&$select=id,subject,from,receivedDateTime,conversationId,body,bodyPreview,isRead,hasAttachments`;
   for (let page = 0; next && page < 20; page++) {
     const r = await graphJson(next);
     out.push(...(r.value || []));
     next = r['@odata.nextLink'] ? r['@odata.nextLink'].replace('https://graph.microsoft.com/v1.0', '') : null;
   }
   return out;
+}
+
+/** The buyer's photos and PDFs, ready for the drafter. One that won't download is reported, not fatal. */
+async function attachments(msg) {
+  const files = [];
+  for (const f of await graph.listFiles(msg.id)) {
+    if (files.length >= buyerFiles.MAX_FILES || f.size > 25e6) { files.push({ name: f.name, error: f.size > 25e6 ? 'file too large' : 'not read' }); continue; }
+    try {
+      const a = await graphJson(`/me/messages/${encodeURIComponent(msg.id)}/attachments/${encodeURIComponent(f.id)}`);
+      files.push({ name: f.name, contentBytes: a.contentBytes });
+    } catch (err) { files.push({ name: f.name, error: `could not be downloaded (${String(err.message).slice(0, 60)})` }); }
+  }
+  return buyerFiles.prepare(files);
 }
 
 async function repliedInConversation(conversationId, afterIso) {
@@ -144,6 +158,7 @@ async function notifyMac(out) {
     const t = inbox.sendToken(e.key);
     L.push(`${label}${e.orderId || '(no order id)'}  ${e.name || ''}  ${e.receivedAt?.slice(0, 16).replace('T', ' ')} UTC`);
     L.push(`They wrote: ${e.said || e.subject}`);
+    if (inbox.attachmentLine(e)) L.push(inbox.attachmentLine(e));
     L.push('', e.facts, '');
     if (e.action) L.push(inbox.refundNeeded(e) ? `Do this first, Send does not do it: ${e.action}` : `Needs your OK: ${e.action}`);
     if (e.reply) L.push('Draft reply:', e.reply);
@@ -164,7 +179,7 @@ async function notifyMac(out) {
 }
 
 const io = {
-  listMessages, repliedInConversation, facts, refundCents, send, notifyMac,
+  listMessages, attachments, repliedInConversation, facts, refundCents, send, notifyMac,
   bodyText: (m) => graph.bodyText(m.body),
   draft: (args) => inbox.draftWithClaude(args),
   markRead: (id) => graph.markRead(id),
@@ -189,6 +204,7 @@ const io = {
   for (const e of out.fresh) {
     console.log(`\n=== ${e.orderId || '-'}  ${e.name || ''}  [${e.category}${e.needsMac ? ', needs Mac' : ''}]  ${e.receivedAt}`);
     console.log(`They wrote: ${e.said.slice(0, 300)}`);
+    if (inbox.attachmentLine(e)) console.log(inbox.attachmentLine(e));
     console.log(e.facts);
     if (e.action) console.log(`ACTION: ${e.action}`);
     console.log(`--- draft ---\n${e.reply || '(none)'}`);

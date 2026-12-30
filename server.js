@@ -597,6 +597,7 @@ app.get('/amazon-inbox/send', (req, res) => {
   res.send(skuApprovePage(`Reply ${e.orderId || ''}`, (x) => `
 <h2>Amazon ${x(e.orderId || '')} ${x(e.name || '')}</h2>
 <p><strong>They wrote:</strong> ${x(e.said)}</p>
+${inbox.attachmentLine(e) ? `<p>${x(inbox.attachmentLine(e))}</p>` : ''}
 <pre>${x(e.facts)}</pre>
 ${e.action ? (inbox.refundNeeded(e) ? `<p><strong>Do this first, Send does not do it:</strong> ${x(e.action)}</p>` : `<p><strong>Needs your OK:</strong> ${x(e.action)}</p>`) : ''}
 <form method="post" action="/amazon-inbox/send">
